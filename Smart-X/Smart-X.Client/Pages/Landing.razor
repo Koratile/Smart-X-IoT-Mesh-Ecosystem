@@ -3,6 +3,7 @@
 @using SmartX.Shared.DTOs
 @inject HttpClient Http
 @inject NavigationManager Navigation
+@inject SmartX.Client.Services.AppState AppState
 
 <PageTitle>Smart-X | Gateway</PageTitle>
 
@@ -159,8 +160,13 @@
 
     protected override async Task OnInitializedAsync()
     {
-        await LoadDashboardStats();
-        await LoadRecentAlerts();
+        // Skip reload if we are just navigating back to this page
+        if (!AppState.HasLoadedDashboard)
+        {
+            await LoadDashboardStats();
+            await LoadRecentAlerts();
+            AppState.HasLoadedDashboard = true;
+        }  
     }
 
     private async Task LoadDashboardStats()
