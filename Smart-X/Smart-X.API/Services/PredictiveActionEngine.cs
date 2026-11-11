@@ -126,9 +126,7 @@ namespace SmartX.API.Services
                 foreach (var kv in follows.OrderByDescending(k => k.Value).Take(2))
                 {
                     if (kv.Value < AssociationThreshold) continue;
-
                     var followTerm = kv.Key;
-
                     if (followTerm.Contains("::", StringComparison.Ordinal))
                     {
                         var parts = followTerm.Split("::");
@@ -137,7 +135,8 @@ namespace SmartX.API.Services
                             Kind = "Pattern",
                             DeviceId = parts[0],
                             SuggestedCommand = parts[1],
-                            Reason = $"You often do this after selecting '{evt.Term}'.",
+                            // NEW TEXT: Explicitly links the search to the command and shows the count
+                            Reason = $"Seen {kv.Value} time(s): You searched '{evt.Term}' and then issued '{parts[1]}' on {parts[0]}.",
                             Confidence = Math.Min(kv.Value / 10.0, 1.0)
                         });
                     }
