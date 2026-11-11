@@ -1,0 +1,134 @@
+﻿@page "/mesh-topology"
+@using SmartX.Shared.Models
+@using System.Net.Http.Json
+@using System.Text.Json
+@inject HttpClient Http
+
+<PageTitle>Smart-X | Mesh Topology</PageTitle>
+
+<div class="page-container">
+    <div class="page-header">
+        <div>
+            <span class="hero-eyebrow">PART 3 · GRAPHS & ROUTING</span>
+            <h2>Network Topology & Mesh Routing</h2>
+            <p class="page-subtitle">
+                Visualise the mesh network and compute the Minimum Spanning Tree for optimal routing.
+            </p>
+        </div>
+    </div>
+
+    <div class="topology-grid">
+        <!-- LEFT: BFS Traversal -->
+        <div class="mesh-card">
+            <div class="mesh-card-header">
+                <span class="mesh-card-title">🔍 Subnet Discovery (BFS)</span>
+            </div>
+            <div class="mesh-card-body">
+                <div class="form-group">
+                    <label>Select Start Node (MAC Address)</label>
+                    <select @bind="SelectedMac" @bind:event="onchange" class="form-control">
+                        <option value="">Choose a device...</option>
+                        @foreach (var node in GraphNodes)
+                        {
+                            <option value="@node">@node</option>
+                        }
+                    </select>
+                </div>
+
+                @if (BfsResult.Any())
+                {
+                    <h4 class="mt-4" style="font-size: 0.85rem; margin-bottom: 10px;">Connected Devices:</h4>
+                    <div class="bfs-list">
+                        @foreach (var node in BfsResult)
+                        {
+                            <div class="bfs-node">
+                                <span class="status-dot online"></span>
+                                <span>@node</span>
+                            </div>
+                        }
+                    </div>
+                }
+            </div>
+        </div>
+
+        <!-- RIGHT: MST -->
+        <div class="mesh-card">
+            <div class="mesh-card-header">
+                <span class="mesh-card-title">⚡ Optimal Routing (MST - Prim's Algorithm)</span>
+            </div>
+            <div class="mesh-card-body">
+                <p style="font-size: 0.85rem; color: #64748b; margin-bottom: 16px;">
+                    The Minimum Spanning Tree calculates the most power-efficient hops for telemetry data to reach the gateway.
+                </p>
+
+                <div class="mst-list">
+                    @foreach (var edge in MstResult)
+                    {
+                        <div class="mst-edge">
+                            <span class="me-from">@edge.From</span>
+                            <span class="me-arrow">→</span>
+                            <span class="me-to">@edge.To</span>
+                            <span class="me-weight">@edge.Distance cost</span>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@code {
+    private List<string> GraphNodes { get; set; } = new();
+    private string SelectedMac { get; set; } = "";
+    private List<string> BfsResult { get; set; } = new();
+    private List<EdgeRecord> MstResult { get; set; } = new();
+
+    protected override async Task OnInitializedAsync()
+    {
+        await LoadGraph();
+    }
+
+    private async Task LoadGraph()
+    {
+        try
+        {
+            var graph = await Http.GetFromJsonAsync<Dictionary<string, List<NodeEdge>>>("api/v1/topology/graph");
+            if (graph != null)
+            {
+                GraphNodes = graph.Keys.ToList();
+            }
+
+            var mst = await Http.GetFromJsonAsync<List<EdgeRecord>>("api/v1/topology/mst");
+            if (mst != null)
+            {
+                MstResult = mst;
+            }
+        }
+        catch { }
+    }
+
+    protected override async Task OnParametersSetAsync()
+    {
+        if (!string.IsNullOrEmpty(SelectedMac))
+        {
+            try
+            {
+                BfsResult = await Http.GetFromJsonAsync<List<string>>($"api/v1/topology/bfs/{SelectedMac}") ?? new();
+            }
+            catch { BfsResult = new(); }
+        }
+    }
+
+    public class NodeEdge
+    {
+        public string Node { get; set; } = "";
+        public int Distance { get; set; }
+    }
+
+    public class EdgeRecord
+    {
+        public string From { get; set; } = "";
+        public string To { get; set; } = "";
+        public int Distance { get; set; }
+    }
+}

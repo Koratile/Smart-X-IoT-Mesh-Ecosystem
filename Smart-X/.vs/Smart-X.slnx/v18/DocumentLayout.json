@@ -3,36 +3,28 @@
   "WorkspaceRootPath": "C:\\Users\\emeris\\Documents\\GitHub\\prog7312-2026-poe-summative-exam-machogakhumo\\Smart-X\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{B4760AC4-0E81-D877-DC56-59E6F6E30792}|Smart-X.Client\\Smart-X.Client.csproj|c:\\users\\emeris\\documents\\github\\prog7312-2026-poe-summative-exam-machogakhumo\\smart-x\\smart-x.client\\layout\\mainlayout.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{B4760AC4-0E81-D877-DC56-59E6F6E30792}|Smart-X.Client\\Smart-X.Client.csproj|solutionrelative:smart-x.client\\layout\\mainlayout.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+      "AbsoluteMoniker": "D:0:0:{B4760AC4-0E81-D877-DC56-59E6F6E30792}|Smart-X.Client\\Smart-X.Client.csproj|c:\\users\\emeris\\documents\\github\\prog7312-2026-poe-summative-exam-machogakhumo\\smart-x\\smart-x.client\\pages\\meshtopology.razor.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}",
+      "RelativeMoniker": "D:0:0:{B4760AC4-0E81-D877-DC56-59E6F6E30792}|Smart-X.Client\\Smart-X.Client.csproj|solutionrelative:smart-x.client\\pages\\meshtopology.razor.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{B4760AC4-0E81-D877-DC56-59E6F6E30792}|Smart-X.Client\\Smart-X.Client.csproj|c:\\users\\emeris\\documents\\github\\prog7312-2026-poe-summative-exam-machogakhumo\\smart-x\\smart-x.client\\layout\\navmenu.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{B4760AC4-0E81-D877-DC56-59E6F6E30792}|Smart-X.Client\\Smart-X.Client.csproj|solutionrelative:smart-x.client\\layout\\navmenu.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+      "AbsoluteMoniker": "D:0:0:{B4760AC4-0E81-D877-DC56-59E6F6E30792}|Smart-X.Client\\Smart-X.Client.csproj|c:\\users\\emeris\\documents\\github\\prog7312-2026-poe-summative-exam-machogakhumo\\smart-x\\smart-x.client\\pages\\meshtopology.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{B4760AC4-0E81-D877-DC56-59E6F6E30792}|Smart-X.Client\\Smart-X.Client.csproj|solutionrelative:smart-x.client\\pages\\meshtopology.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{B4760AC4-0E81-D877-DC56-59E6F6E30792}|Smart-X.Client\\Smart-X.Client.csproj|c:\\users\\emeris\\documents\\github\\prog7312-2026-poe-summative-exam-machogakhumo\\smart-x\\smart-x.client\\pages\\landing.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{B4760AC4-0E81-D877-DC56-59E6F6E30792}|Smart-X.Client\\Smart-X.Client.csproj|solutionrelative:smart-x.client\\pages\\landing.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+      "AbsoluteMoniker": "D:0:0:{7B84B9D2-D703-A63F-A39F-3237F0156998}|Smart-X.API\\Smart-X.API.csproj|c:\\users\\emeris\\documents\\github\\prog7312-2026-poe-summative-exam-machogakhumo\\smart-x\\smart-x.api\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{7B84B9D2-D703-A63F-A39F-3237F0156998}|Smart-X.API\\Smart-X.API.csproj|solutionrelative:smart-x.api\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{7B84B9D2-D703-A63F-A39F-3237F0156998}|Smart-X.API\\Smart-X.API.csproj|c:\\users\\emeris\\documents\\github\\prog7312-2026-poe-summative-exam-machogakhumo\\smart-x\\smart-x.api\\services\\predictiveactionengine.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{7B84B9D2-D703-A63F-A39F-3237F0156998}|Smart-X.API\\Smart-X.API.csproj|solutionrelative:smart-x.api\\services\\predictiveactionengine.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{7B84B9D2-D703-A63F-A39F-3237F0156998}|Smart-X.API\\Smart-X.API.csproj|c:\\users\\emeris\\documents\\github\\prog7312-2026-poe-summative-exam-machogakhumo\\smart-x\\smart-x.api\\services\\sensorservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{7B84B9D2-D703-A63F-A39F-3237F0156998}|Smart-X.API\\Smart-X.API.csproj|solutionrelative:smart-x.api\\services\\sensorservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{B4760AC4-0E81-D877-DC56-59E6F6E30792}|Smart-X.Client\\Smart-X.Client.csproj|c:\\users\\emeris\\documents\\github\\prog7312-2026-poe-summative-exam-machogakhumo\\smart-x\\smart-x.client\\pages\\datastructures.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{B4760AC4-0E81-D877-DC56-59E6F6E30792}|Smart-X.Client\\Smart-X.Client.csproj|solutionrelative:smart-x.client\\pages\\datastructures.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+      "AbsoluteMoniker": "D:0:0:{7B84B9D2-D703-A63F-A39F-3237F0156998}|Smart-X.API\\Smart-X.API.csproj|c:\\users\\emeris\\documents\\github\\prog7312-2026-poe-summative-exam-machogakhumo\\smart-x\\smart-x.api\\collections\\meshgraph.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{7B84B9D2-D703-A63F-A39F-3237F0156998}|Smart-X.API\\Smart-X.API.csproj|solutionrelative:smart-x.api\\collections\\meshgraph.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{B4760AC4-0E81-D877-DC56-59E6F6E30792}|Smart-X.Client\\Smart-X.Client.csproj|c:\\users\\emeris\\documents\\github\\prog7312-2026-poe-summative-exam-machogakhumo\\smart-x\\smart-x.client\\pages\\predictiveinsights.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{B4760AC4-0E81-D877-DC56-59E6F6E30792}|Smart-X.Client\\Smart-X.Client.csproj|solutionrelative:smart-x.client\\pages\\predictiveinsights.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{B4760AC4-0E81-D877-DC56-59E6F6E30792}|Smart-X.Client\\Smart-X.Client.csproj|c:\\users\\emeris\\documents\\github\\prog7312-2026-poe-summative-exam-machogakhumo\\smart-x\\smart-x.client\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{B4760AC4-0E81-D877-DC56-59E6F6E30792}|Smart-X.Client\\Smart-X.Client.csproj|solutionrelative:smart-x.client\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{B4760AC4-0E81-D877-DC56-59E6F6E30792}|Smart-X.Client\\Smart-X.Client.csproj|c:\\users\\emeris\\documents\\github\\prog7312-2026-poe-summative-exam-machogakhumo\\smart-x\\smart-x.client\\services\\appstate.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{B4760AC4-0E81-D877-DC56-59E6F6E30792}|Smart-X.Client\\Smart-X.Client.csproj|solutionrelative:smart-x.client\\services\\appstate.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{7B84B9D2-D703-A63F-A39F-3237F0156998}|Smart-X.API\\Smart-X.API.csproj|c:\\users\\emeris\\documents\\github\\prog7312-2026-poe-summative-exam-machogakhumo\\smart-x\\smart-x.api\\collections\\telemetrybst.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{7B84B9D2-D703-A63F-A39F-3237F0156998}|Smart-X.API\\Smart-X.API.csproj|solutionrelative:smart-x.api\\collections\\telemetrybst.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     }
   ],
   "DocumentGroupContainers": [
@@ -99,105 +91,79 @@
             {
               "$type": "Document",
               "DocumentIndex": 0,
-              "Title": "MainLayout.razor",
-              "DocumentMoniker": "C:\\Users\\emeris\\Documents\\GitHub\\prog7312-2026-poe-summative-exam-machogakhumo\\Smart-X\\Smart-X.Client\\Layout\\MainLayout.razor",
-              "RelativeDocumentMoniker": "Smart-X.Client\\Layout\\MainLayout.razor",
-              "ToolTip": "C:\\Users\\emeris\\Documents\\GitHub\\prog7312-2026-poe-summative-exam-machogakhumo\\Smart-X\\Smart-X.Client\\Layout\\MainLayout.razor",
-              "RelativeToolTip": "Smart-X.Client\\Layout\\MainLayout.razor",
-              "ViewState": "AgIAACcAAAAAAAAAAAAAADgAAAAvAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-11-11T15:05:30.012Z",
+              "Title": "MeshTopology.razor.css",
+              "DocumentMoniker": "C:\\Users\\emeris\\Documents\\GitHub\\prog7312-2026-poe-summative-exam-machogakhumo\\Smart-X\\Smart-X.Client\\Pages\\MeshTopology.razor.css",
+              "RelativeDocumentMoniker": "Smart-X.Client\\Pages\\MeshTopology.razor.css",
+              "ToolTip": "C:\\Users\\emeris\\Documents\\GitHub\\prog7312-2026-poe-summative-exam-machogakhumo\\Smart-X\\Smart-X.Client\\Pages\\MeshTopology.razor.css",
+              "RelativeToolTip": "Smart-X.Client\\Pages\\MeshTopology.razor.css",
+              "ViewState": "AgIAAEgAAAAAAAAAAAAuwFIAAAAMAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003000|",
+              "WhenOpened": "2026-11-11T15:23:18.784Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
               "DocumentIndex": 1,
-              "Title": "NavMenu.razor",
-              "DocumentMoniker": "C:\\Users\\emeris\\Documents\\GitHub\\prog7312-2026-poe-summative-exam-machogakhumo\\Smart-X\\Smart-X.Client\\Layout\\NavMenu.razor",
-              "RelativeDocumentMoniker": "Smart-X.Client\\Layout\\NavMenu.razor",
-              "ToolTip": "C:\\Users\\emeris\\Documents\\GitHub\\prog7312-2026-poe-summative-exam-machogakhumo\\Smart-X\\Smart-X.Client\\Layout\\NavMenu.razor",
-              "RelativeToolTip": "Smart-X.Client\\Layout\\NavMenu.razor",
-              "ViewState": "AgIAAFoAAAAAAAAAAAAAAGAAAAA1AAAAAAAAAA==",
+              "Title": "MeshTopology.razor",
+              "DocumentMoniker": "C:\\Users\\emeris\\Documents\\GitHub\\prog7312-2026-poe-summative-exam-machogakhumo\\Smart-X\\Smart-X.Client\\Pages\\MeshTopology.razor",
+              "RelativeDocumentMoniker": "Smart-X.Client\\Pages\\MeshTopology.razor",
+              "ToolTip": "C:\\Users\\emeris\\Documents\\GitHub\\prog7312-2026-poe-summative-exam-machogakhumo\\Smart-X\\Smart-X.Client\\Pages\\MeshTopology.razor",
+              "RelativeToolTip": "Smart-X.Client\\Pages\\MeshTopology.razor",
+              "ViewState": "AgIAAG0AAAAAAAAAAAAqwIUAAAABAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-11-11T15:04:28.499Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 3,
-              "Title": "PredictiveActionEngine.cs",
-              "DocumentMoniker": "C:\\Users\\emeris\\Documents\\GitHub\\prog7312-2026-poe-summative-exam-machogakhumo\\Smart-X\\Smart-X.API\\Services\\PredictiveActionEngine.cs",
-              "RelativeDocumentMoniker": "Smart-X.API\\Services\\PredictiveActionEngine.cs",
-              "ToolTip": "C:\\Users\\emeris\\Documents\\GitHub\\prog7312-2026-poe-summative-exam-machogakhumo\\Smart-X\\Smart-X.API\\Services\\PredictiveActionEngine.cs",
-              "RelativeToolTip": "Smart-X.API\\Services\\PredictiveActionEngine.cs",
-              "ViewState": "AgIAAHoAAAAAAAAAAADwv4UAAAAZAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-11T15:00:08.522Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 4,
-              "Title": "DataStructures.razor",
-              "DocumentMoniker": "C:\\Users\\emeris\\Documents\\GitHub\\prog7312-2026-poe-summative-exam-machogakhumo\\Smart-X\\Smart-X.Client\\Pages\\DataStructures.razor",
-              "RelativeDocumentMoniker": "Smart-X.Client\\Pages\\DataStructures.razor",
-              "ToolTip": "C:\\Users\\emeris\\Documents\\GitHub\\prog7312-2026-poe-summative-exam-machogakhumo\\Smart-X\\Smart-X.Client\\Pages\\DataStructures.razor",
-              "RelativeToolTip": "Smart-X.Client\\Pages\\DataStructures.razor",
-              "ViewState": "AgIAAC0AAAAAAAAAAAAAADQAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-11-11T14:59:08.42Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 5,
-              "Title": "PredictiveInsights.razor",
-              "DocumentMoniker": "C:\\Users\\emeris\\Documents\\GitHub\\prog7312-2026-poe-summative-exam-machogakhumo\\Smart-X\\Smart-X.Client\\Pages\\PredictiveInsights.razor",
-              "RelativeDocumentMoniker": "Smart-X.Client\\Pages\\PredictiveInsights.razor",
-              "ToolTip": "C:\\Users\\emeris\\Documents\\GitHub\\prog7312-2026-poe-summative-exam-machogakhumo\\Smart-X\\Smart-X.Client\\Pages\\PredictiveInsights.razor",
-              "RelativeToolTip": "Smart-X.Client\\Pages\\PredictiveInsights.razor",
-              "ViewState": "AgIAAIoAAAAAAAAAAAAAAJQAAAAcAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-11-11T14:57:15.908Z",
+              "WhenOpened": "2026-11-11T15:22:52.424Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
               "DocumentIndex": 2,
-              "Title": "Landing.razor",
-              "DocumentMoniker": "C:\\Users\\emeris\\Documents\\GitHub\\prog7312-2026-poe-summative-exam-machogakhumo\\Smart-X\\Smart-X.Client\\Pages\\Landing.razor",
-              "RelativeDocumentMoniker": "Smart-X.Client\\Pages\\Landing.razor",
-              "ToolTip": "C:\\Users\\emeris\\Documents\\GitHub\\prog7312-2026-poe-summative-exam-machogakhumo\\Smart-X\\Smart-X.Client\\Pages\\Landing.razor",
-              "RelativeToolTip": "Smart-X.Client\\Pages\\Landing.razor",
-              "ViewState": "AgIAANIAAAAAAAAAAAAAANgAAABVAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-11-11T14:50:30.072Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 6,
               "Title": "Program.cs",
-              "DocumentMoniker": "C:\\Users\\emeris\\Documents\\GitHub\\prog7312-2026-poe-summative-exam-machogakhumo\\Smart-X\\Smart-X.Client\\Program.cs",
-              "RelativeDocumentMoniker": "Smart-X.Client\\Program.cs",
-              "ToolTip": "C:\\Users\\emeris\\Documents\\GitHub\\prog7312-2026-poe-summative-exam-machogakhumo\\Smart-X\\Smart-X.Client\\Program.cs",
-              "RelativeToolTip": "Smart-X.Client\\Program.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAAAAAAAAAAAAAA==",
+              "DocumentMoniker": "C:\\Users\\emeris\\Documents\\GitHub\\prog7312-2026-poe-summative-exam-machogakhumo\\Smart-X\\Smart-X.API\\Program.cs",
+              "RelativeDocumentMoniker": "Smart-X.API\\Program.cs",
+              "ToolTip": "C:\\Users\\emeris\\Documents\\GitHub\\prog7312-2026-poe-summative-exam-machogakhumo\\Smart-X\\Smart-X.API\\Program.cs",
+              "RelativeToolTip": "Smart-X.API\\Program.cs",
+              "ViewState": "AgIAAF8BAAAAAAAAAAAAAGUBAAA+AAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-11T14:49:40.07Z",
+              "WhenOpened": "2026-11-11T15:21:23.401Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 7,
-              "Title": "AppState.cs",
-              "DocumentMoniker": "C:\\Users\\emeris\\Documents\\GitHub\\prog7312-2026-poe-summative-exam-machogakhumo\\Smart-X\\Smart-X.Client\\Services\\AppState.cs",
-              "RelativeDocumentMoniker": "Smart-X.Client\\Services\\AppState.cs",
-              "ToolTip": "C:\\Users\\emeris\\Documents\\GitHub\\prog7312-2026-poe-summative-exam-machogakhumo\\Smart-X\\Smart-X.Client\\Services\\AppState.cs",
-              "RelativeToolTip": "Smart-X.Client\\Services\\AppState.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAYAAAA+AAAAAAAAAA==",
+              "DocumentIndex": 3,
+              "Title": "SensorService.cs",
+              "DocumentMoniker": "C:\\Users\\emeris\\Documents\\GitHub\\prog7312-2026-poe-summative-exam-machogakhumo\\Smart-X\\Smart-X.API\\Services\\SensorService.cs",
+              "RelativeDocumentMoniker": "Smart-X.API\\Services\\SensorService.cs",
+              "ToolTip": "C:\\Users\\emeris\\Documents\\GitHub\\prog7312-2026-poe-summative-exam-machogakhumo\\Smart-X\\Smart-X.API\\Services\\SensorService.cs",
+              "RelativeToolTip": "Smart-X.API\\Services\\SensorService.cs",
+              "ViewState": "AgIAAOkBAAAAAAAAAAAqwO8BAABVAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-11T14:49:08.593Z",
+              "WhenOpened": "2026-11-11T15:16:31.826Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "MeshGraph.cs",
+              "DocumentMoniker": "C:\\Users\\emeris\\Documents\\GitHub\\prog7312-2026-poe-summative-exam-machogakhumo\\Smart-X\\Smart-X.API\\Collections\\MeshGraph.cs",
+              "RelativeDocumentMoniker": "Smart-X.API\\Collections\\MeshGraph.cs",
+              "ToolTip": "C:\\Users\\emeris\\Documents\\GitHub\\prog7312-2026-poe-summative-exam-machogakhumo\\Smart-X\\Smart-X.API\\Collections\\MeshGraph.cs",
+              "RelativeToolTip": "Smart-X.API\\Collections\\MeshGraph.cs",
+              "ViewState": "AgIAAEIAAAAAAAAAAAAqwEwAAAAeAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-11T15:16:03.259Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "TelemetryBST.cs",
+              "DocumentMoniker": "C:\\Users\\emeris\\Documents\\GitHub\\prog7312-2026-poe-summative-exam-machogakhumo\\Smart-X\\Smart-X.API\\Collections\\TelemetryBST.cs",
+              "RelativeDocumentMoniker": "Smart-X.API\\Collections\\TelemetryBST.cs",
+              "ToolTip": "C:\\Users\\emeris\\Documents\\GitHub\\prog7312-2026-poe-summative-exam-machogakhumo\\Smart-X\\Smart-X.API\\Collections\\TelemetryBST.cs",
+              "RelativeToolTip": "Smart-X.API\\Collections\\TelemetryBST.cs",
+              "ViewState": "AgIAAC0AAAAAAAAAAAAqwEUAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-11T15:15:14.001Z",
               "EditorCaption": ""
             }
           ]
