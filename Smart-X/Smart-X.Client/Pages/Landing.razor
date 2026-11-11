@@ -86,21 +86,21 @@
                 </div>
             </div>
 
-            <!-- Pillar 3 — Disabled -->
-            <div class="pillar-card disabled">
-                <div class="pillar-badge-locked">FINAL PoE · LOCKED</div>
+            <!-- Pillar 3 — Active -->
+            <div class="pillar-card active" @onclick="NavigateToMeshTopology">
+                <div class="pillar-badge-live">PART 3 · LIVE</div>
                 <div class="pillar-icon">🌐</div>
                 <h3>Network Topology & Mesh Routing</h3>
                 <p>
                     Visualise the node mesh and compute optimal routing paths between gateways using graphs and minimum spanning trees.
                 </p>
                 <div class="pillar-meta">
-                    <span class="meta-item disabled">— Graph traversal</span>
-                    <span class="meta-item disabled">— MST routing</span>
-                    <span class="meta-item disabled">— Path tracking</span>
+                    <span class="meta-item">✓ Graph traversal</span>
+                    <span class="meta-item">✓ MST routing</span>
+                    <span class="meta-item">✓ Path tracking</span>
                 </div>
-                <div class="pillar-cta disabled">
-                    Not yet available
+                <div class="pillar-cta">
+                    Enter Module →
                 </div>
             </div>
         </div>
@@ -214,6 +214,7 @@
     private void NavigateToDashboard() => Navigation.NavigateTo("/dashboard");
     private void NavigateToCommandStream() => Navigation.NavigateTo("/command-stream");
     private void NavigateToSignalRadar() => Navigation.NavigateTo("/signal-radar");
+    private void NavigateToMeshTopology() => Navigation.NavigateTo("/mesh-topology");
 
     public class AlertInfo
     {

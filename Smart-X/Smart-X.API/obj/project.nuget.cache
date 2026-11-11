@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "tAyx3yl9qfA=",
+  "dgSpecHash": "DPXiIiBdQP4=",
   "success": true,
-  "projectFilePath": "C:\\Users\\emeris\\Documents\\GitHub\\prog7312-2026-prog7312-part-2-machogakhumo\\Smart-X\\Smart-X.API\\Smart-X.API.csproj",
+  "projectFilePath": "C:\\Users\\emeris\\Documents\\GitHub\\prog7312-2026-poe-summative-exam-machogakhumo\\Smart-X\\Smart-X.API\\Smart-X.API.csproj",
   "expectedPackageFiles": [
     "C:\\Users\\emeris\\.nuget\\packages\\microsoft.extensions.apidescription.server\\6.0.5\\microsoft.extensions.apidescription.server.6.0.5.nupkg.sha512",
     "C:\\Users\\emeris\\.nuget\\packages\\microsoft.openapi\\1.2.3\\microsoft.openapi.1.2.3.nupkg.sha512",

@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "C:\\Users\\emeris\\Documents\\GitHub\\prog7312-2026-prog7312-part-2-machogakhumo\\Smart-X\\Smart-X.Shared\\Smart-X.Shared.csproj": {}
+    "C:\\Users\\emeris\\Documents\\GitHub\\prog7312-2026-poe-summative-exam-machogakhumo\\Smart-X\\Smart-X.Shared\\Smart-X.Shared.csproj": {}
   },
   "projects": {
-    "C:\\Users\\emeris\\Documents\\GitHub\\prog7312-2026-prog7312-part-2-machogakhumo\\Smart-X\\Smart-X.Shared\\Smart-X.Shared.csproj": {
+    "C:\\Users\\emeris\\Documents\\GitHub\\prog7312-2026-poe-summative-exam-machogakhumo\\Smart-X\\Smart-X.Shared\\Smart-X.Shared.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\emeris\\Documents\\GitHub\\prog7312-2026-prog7312-part-2-machogakhumo\\Smart-X\\Smart-X.Shared\\Smart-X.Shared.csproj",
+        "projectUniqueName": "C:\\Users\\emeris\\Documents\\GitHub\\prog7312-2026-poe-summative-exam-machogakhumo\\Smart-X\\Smart-X.Shared\\Smart-X.Shared.csproj",
         "projectName": "Smart-X.Shared",
-        "projectPath": "C:\\Users\\emeris\\Documents\\GitHub\\prog7312-2026-prog7312-part-2-machogakhumo\\Smart-X\\Smart-X.Shared\\Smart-X.Shared.csproj",
+        "projectPath": "C:\\Users\\emeris\\Documents\\GitHub\\prog7312-2026-poe-summative-exam-machogakhumo\\Smart-X\\Smart-X.Shared\\Smart-X.Shared.csproj",
         "packagesPath": "C:\\Users\\emeris\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\emeris\\Documents\\GitHub\\prog7312-2026-prog7312-part-2-machogakhumo\\Smart-X\\Smart-X.Shared\\obj\\",
+        "outputPath": "C:\\Users\\emeris\\Documents\\GitHub\\prog7312-2026-poe-summative-exam-machogakhumo\\Smart-X\\Smart-X.Shared\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"

@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "nmv5ws/0IqY=",
+  "dgSpecHash": "HOcJb8rwww0=",
   "success": true,
-  "projectFilePath": "C:\\Users\\emeris\\Documents\\GitHub\\prog7312-2026-prog7312-part-2-machogakhumo\\Smart-X\\Smart-X.Client\\Smart-X.Client.csproj",
+  "projectFilePath": "C:\\Users\\emeris\\Documents\\GitHub\\prog7312-2026-poe-summative-exam-machogakhumo\\Smart-X\\Smart-X.Client\\Smart-X.Client.csproj",
   "expectedPackageFiles": [
     "C:\\Users\\emeris\\.nuget\\packages\\microsoft.aspnetcore.app.internal.assets\\10.0.12\\microsoft.aspnetcore.app.internal.assets.10.0.12.nupkg.sha512",
     "C:\\Users\\emeris\\.nuget\\packages\\microsoft.aspnetcore.authorization\\10.0.12\\microsoft.aspnetcore.authorization.10.0.12.nupkg.sha512",
