@@ -5,6 +5,7 @@
 @using System.Net.Http.Json
 @inject HttpClient Http
 @inject NavigationManager Navigation
+@inject SmartX.Client.Services.AppState AppState
 
 <PageTitle>Smart-X | Predictive Insights</PageTitle>
 
@@ -143,8 +144,13 @@
 
     protected override async Task OnInitializedAsync()
     {
-        await LoadAll();
+        if (!AppState.HasLoadedInsights)
+        {
+            await LoadAll();
+            AppState.HasLoadedInsights = true;
+        }
 
+        // Still start the timer for live updates
         _timer = new Timer(async _ => await InvokeAsync(async () =>
         {
             await LoadAll();
