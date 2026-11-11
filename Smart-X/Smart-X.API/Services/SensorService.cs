@@ -33,6 +33,9 @@ namespace SmartX.API.Services
         // ── Chronological timeline of alert events for replay / history views ──
         private readonly TelemetryTimelineService _timeline;
 
+        // ── Balanced BST of anomaly records for historical range queries ──
+        private readonly TelemetryBST _telemetryTree = new();
+
         // ── Pushes every ingested telemetry packet onto the live command stream ──
         private readonly CommandStreamService _commandStream;
 
@@ -183,6 +186,8 @@ namespace SmartX.API.Services
                     IsAnomaly = true,
                     Severity = packet.Severity
                 };
+
+                _telemetryTree.Insert(record.Timestamp, record);
 
                 _data.CriticalAlertQueue.Enqueue(record);
                 _timeline.AddToTimeline(record);
@@ -494,6 +499,28 @@ namespace SmartX.API.Services
 
             if (packet.IsAnomaly)
                 _data.ActiveAlertDevices.Add(packet.DeviceId);
+        }
+
+        // ═══════════════════════════════════════════════════════════════
+        // Historical queries & mesh topology
+        // ═══════════════════════════════════════════════════════════════
+
+        public List<AlertRecord> GetHistoricalRange(DateTime start, DateTime end) => _telemetryTree.GetRange(start, end);
+
+        public MeshGraph GetMeshNetwork()
+        {
+            var graph = new MeshGraph();
+            // Seed the graph with our mock devices
+            var macs = new[] { "AA:BB:CC:DD:EE:01", "AA:BB:CC:DD:EE:02", "AA:BB:CC:DD:EE:03", "AA:BB:CC:DD:EE:04", "AA:BB:CC:DD:EE:05" };
+            foreach (var mac in macs) graph.AddNode(mac);
+
+            // Create simulated mesh edges (distances represent power/signal cost)
+            graph.AddEdge("AA:BB:CC:DD:EE:01", "AA:BB:CC:DD:EE:02", 10);
+            graph.AddEdge("AA:BB:CC:DD:EE:02", "AA:BB:CC:DD:EE:03", 15);
+            graph.AddEdge("AA:BB:CC:DD:EE:01", "AA:BB:CC:DD:EE:04", 20);
+            graph.AddEdge("AA:BB:CC:DD:EE:03", "AA:BB:CC:DD:EE:05", 25);
+            graph.AddEdge("AA:BB:CC:DD:EE:04", "AA:BB:CC:DD:EE:05", 30);
+            return graph;
         }
     }
 }

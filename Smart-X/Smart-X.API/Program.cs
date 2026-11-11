@@ -359,4 +359,18 @@ api.MapPost("/sensors/bulk-import", async (HttpContext context, BulkImportServic
     }
 });
 
+// ═══════════════ Part 3: Trees & Graphs ═══════════════
+
+api.MapGet("/telemetry/range", (DateTime start, DateTime end, SensorService svc) =>
+    Results.Ok(svc.GetHistoricalRange(start, end)));
+
+api.MapGet("/topology/graph", (SensorService svc) =>
+    Results.Ok(svc.GetMeshNetwork().GetAdjacencyList()));
+
+api.MapGet("/topology/mst", (SensorService svc) =>
+    Results.Ok(svc.GetMeshNetwork().GetMinimumSpanningTree()));
+
+api.MapGet("/topology/bfs/{mac}", (string mac, SensorService svc) =>
+    Results.Ok(svc.GetMeshNetwork().BFS(mac)));
+
 app.Run();
