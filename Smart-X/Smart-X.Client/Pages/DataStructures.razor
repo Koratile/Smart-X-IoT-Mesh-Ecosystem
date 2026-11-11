@@ -2,6 +2,7 @@
 @implements IDisposable
 @using System.Net.Http.Json
 @inject HttpClient Http
+@inject SmartX.Client.Services.AppState AppState
 
 <PageTitle>Smart-X | Data Structures</PageTitle>
 
@@ -44,7 +45,11 @@
 
     protected override async Task OnInitializedAsync()
     {
-        await LoadStructures();
+        if (!AppState.HasLoadedStructures)
+        {
+            await LoadStructures();
+            AppState.HasLoadedStructures = true;
+        }
 
         _timer = new Timer(async _ => await InvokeAsync(async () =>
         {
