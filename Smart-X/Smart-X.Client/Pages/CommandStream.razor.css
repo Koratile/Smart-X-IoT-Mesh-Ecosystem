@@ -1,0 +1,500 @@
+/* CSS for CommandStream component */
+.cmd-stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin: 32px 0;
+}
+
+.cmd-stat {
+    background: var(--bg-card);
+    border: 1.5px solid var(--border);
+    border-radius: 14px;
+    padding: 20px;
+    position: relative;
+    overflow: hidden;
+}
+
+    .cmd-stat::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 3px;
+        background: linear-gradient(90deg, #2563eb 0%, #14b8a6 100%);
+    }
+
+.cmd-stat-value {
+    display: block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    line-height: 1.1;
+}
+
+.cmd-stat-label {
+    display: block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.62rem;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    font-weight: 600;
+    margin-top: 8px;
+}
+
+.cmd-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.cmd-card {
+    background: var(--bg-card);
+    border: 1.5px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    min-height: 320px;
+}
+
+.cmd-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 20px;
+    background: var(--bg-subtle);
+    border-bottom: 1px solid var(--border);
+}
+
+.cmd-card-title {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+}
+
+.btn-small {
+    padding: 6px 12px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    font-size: 0.72rem;
+    font-weight: 600;
+    cursor: pointer;
+    color: var(--text-secondary);
+}
+
+    .btn-small:hover:not(:disabled) {
+        background: var(--primary-soft);
+        color: var(--primary);
+        border-color: var(--primary);
+    }
+
+    .btn-small:disabled {
+        opacity: 0.4;
+        cursor: not-allowed;
+    }
+
+.cmd-card-body {
+    padding: 16px 20px;
+    flex: 1;
+    overflow-y: auto;
+    max-height: 420px;
+}
+
+.cmd-empty {
+    color: var(--text-muted);
+    font-style: italic;
+    font-size: 0.85rem;
+    margin: 0;
+    text-align: center;
+    padding: 40px 0;
+}
+
+/* Queue items */
+.queue-item {
+    display: grid;
+    grid-template-columns: 100px 100px 1fr 80px;
+    gap: 12px;
+    align-items: center;
+    padding: 10px 14px;
+    border-radius: 8px;
+    background: var(--bg-subtle);
+    border-left: 3px solid var(--success);
+    margin-bottom: 6px;
+    font-size: 0.78rem;
+}
+
+    .queue-item.queue-alert {
+        border-left-color: var(--danger);
+        background: var(--danger-soft);
+    }
+
+.qi-device {
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 600;
+    color: var(--text-primary);
+    font-size: 0.75rem;
+}
+
+.qi-type {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--info);
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+}
+
+.qi-value {
+    font-family: 'JetBrains Mono', monospace;
+    color: var(--text-secondary);
+    font-weight: 600;
+}
+
+.qi-time {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--text-muted);
+    text-align: right;
+}
+
+/* Command picker */
+.cmd-buttons {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+}
+
+.cmd-pick-btn {
+    padding: 10px 14px;
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    background: var(--bg-card);
+    cursor: pointer;
+    font-size: 0.82rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+    transition: all 0.15s ease;
+    text-align: left;
+}
+
+    .cmd-pick-btn:hover {
+        border-color: var(--primary);
+        background: var(--primary-soft);
+        color: var(--primary);
+    }
+
+    .cmd-pick-btn.active {
+        border-color: var(--primary);
+        background: linear-gradient(135deg, #2563eb 0%, #1e40af 100%);
+        color: white;
+        font-weight: 600;
+    }
+
+.cmd-issue-btn {
+    width: 100%;
+    margin-top: 16px;
+    padding: 12px;
+}
+
+/* Stack items */
+.stack-item {
+    padding: 12px 14px;
+    border-radius: 8px;
+    background: var(--bg-subtle);
+    border-left: 3px solid var(--warning);
+    margin-bottom: 8px;
+}
+
+    .stack-item.stack-undone {
+        border-left-color: var(--text-muted);
+        opacity: 0.5;
+    }
+
+.si-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 6px;
+}
+
+.si-device {
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 700;
+    color: var(--text-primary);
+    font-size: 0.8rem;
+}
+
+.si-type {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.65rem;
+    font-weight: 700;
+    color: var(--primary);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.si-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.7rem;
+    color: var(--text-muted);
+}
+
+.si-badge {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.58rem;
+    font-weight: 700;
+    background: var(--text-muted);
+    color: white;
+    padding: 2px 8px;
+    border-radius: 4px;
+    letter-spacing: 0.08em;
+}
+
+/* Log items */
+.log-item {
+    display: grid;
+    grid-template-columns: 80px 100px 1fr auto;
+    gap: 12px;
+    align-items: center;
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--border);
+    font-size: 0.78rem;
+}
+
+    .log-item:last-child {
+        border-bottom: none;
+    }
+
+.li-time {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.68rem;
+    color: var(--text-muted);
+}
+
+.li-device {
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 600;
+    color: var(--text-primary);
+    font-size: 0.75rem;
+}
+
+.li-type {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--text-secondary);
+}
+
+.li-undone {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--warning);
+    font-weight: 600;
+}
+
+@media (max-width: 900px) {
+    .cmd-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .cmd-stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 480px) {
+    .cmd-stats {
+        grid-template-columns: 1fr;
+    }
+}
+/* ═══ Priority alerts ═══ */
+.priority-item {
+    display: grid;
+    grid-template-columns: 70px 100px 1fr 70px;
+    gap: 10px;
+    align-items: center;
+    padding: 10px 14px;
+    border-radius: 8px;
+    background: var(--bg-subtle);
+    border-left: 3px solid var(--text-muted);
+    margin-bottom: 6px;
+    font-size: 0.78rem;
+}
+
+    .priority-item.sev-critical {
+        border-left-color: var(--danger);
+        background: var(--danger-soft);
+    }
+
+    .priority-item.sev-medium,
+    .priority-item.sev-low {
+        border-left-color: var(--warning);
+        background: var(--warning-soft);
+    }
+
+.pi-badge {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.58rem;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 4px;
+    text-align: center;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    background: var(--bg-card);
+    color: var(--text-secondary);
+}
+
+.sev-critical .pi-badge {
+    background: var(--danger);
+    color: white;
+}
+
+.sev-medium .pi-badge,
+.sev-low .pi-badge {
+    background: var(--warning);
+    color: white;
+}
+
+.pi-device {
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 700;
+    color: var(--text-primary);
+    font-size: 0.75rem;
+}
+
+.pi-location {
+    color: var(--text-secondary);
+    font-size: 0.72rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.pi-value {
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 600;
+    color: var(--text-primary);
+    text-align: right;
+}
+
+/* ═══ Timeline ═══ */
+.timeline-item {
+    display: grid;
+    grid-template-columns: 80px 110px 1fr;
+    gap: 12px;
+    align-items: center;
+    padding: 8px 14px;
+    border-radius: 8px;
+    background: var(--bg-subtle);
+    margin-bottom: 4px;
+    font-size: 0.78rem;
+}
+
+.ti-time {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.68rem;
+    color: var(--text-muted);
+}
+
+.ti-device {
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 600;
+    color: var(--text-primary);
+    font-size: 0.72rem;
+}
+
+.ti-sev {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--text-secondary);
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+/* ═══ Disconnected ═══ */
+.disconnected-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 14px;
+    border-radius: 8px;
+    background: var(--danger-soft);
+    border-left: 3px solid var(--danger);
+    margin-bottom: 6px;
+}
+
+.di-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--danger);
+    box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.2);
+    animation: pulse-red 2s infinite;
+}
+
+@keyframes pulse-red {
+    0%, 100% {
+        box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.2);
+    }
+
+    50% {
+        box-shadow: 0 0 0 6px rgba(239, 68, 68, 0.05);
+    }
+}
+
+.di-mac {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+/* ═══ Filters ═══ */
+.cmd-filters {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 2fr;
+    gap: 16px;
+    background: var(--bg-card);
+    border: 1.5px solid var(--border);
+    border-radius: 14px;
+    padding: 18px 20px;
+    margin: 24px 0;
+}
+
+.filter-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+    .filter-group label {
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 0.62rem;
+        color: var(--text-secondary);
+        text-transform: uppercase;
+        letter-spacing: 0.12em;
+        font-weight: 600;
+    }
+
+@media (max-width: 1100px) {
+    .cmd-filters {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media (max-width: 600px) {
+    .cmd-filters {
+        grid-template-columns: 1fr;
+    }
+}

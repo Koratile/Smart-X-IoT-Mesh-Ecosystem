@@ -1,0 +1,284 @@
+﻿@page "/ingestion"
+@using SmartX.Shared.Models
+@using SmartX.Shared.DTOs
+@using Microsoft.AspNetCore.Components.Forms
+@inject HttpClient Http
+@inject NavigationManager Navigation
+
+<PageTitle>Smart-X | Sensor Ingestion</PageTitle>
+
+<div class="ingestion-container">
+    <div class="page-header">
+        <h2>📡 Sensor Data Ingestion</h2>
+        <button class="btn-back" @onclick="GoBack">← Back</button>
+    </div>
+
+    <div class="ingestion-grid">
+        <div class="registration-form">
+            <h3>Register New Sensor</h3>
+
+            <div class="form-group">
+                <label>Device MAC Address *</label>
+                <input @bind="NewSensor.MacAddress" @bind:event="oninput"
+                       placeholder="AA:BB:CC:DD:EE:FF"
+                       class="form-control @(MacAddressError ? "error" : "")" />
+                @if (MacAddressError)
+                {
+                    <span class="error-message">Please enter a valid MAC address (AA:BB:CC:DD:EE:FF)</span>
+                }
+            </div>
+
+            <div class="form-group">
+                <label>Device ID</label>
+                <input @bind="NewSensor.DeviceId" placeholder="ESP32-001" class="form-control" />
+            </div>
+
+            <div class="form-group">
+                <label>Deployment Location *</label>
+                <input @bind="NewSensor.Location" placeholder="Hydroponic Zone A - SubZone 1"
+                       class="form-control @(LocationError ? "error" : "")" />
+                @if (LocationError)
+                {
+                    <span class="error-message">Location is required</span>
+                }
+            </div>
+
+            <div class="form-group">
+                <label>Sensor Category *</label>
+                <select @bind="CategoryString" class="form-control @(CategoryError ? "error" : "")">
+                    <option value="">Select Category...</option>
+                    <option value="1">🌡️ Environmental</option>
+                    <option value="2">⚡ Power Consumption</option>
+                    <option value="3">🔧 Actuator</option>
+                </select>
+                @if (CategoryError)
+                {
+                    <span class="error-message">Please select a category</span>
+                }
+            </div>
+
+            <div class="form-group">
+                <label>Upload Configuration / Photo</label>
+                <InputFile OnChange="HandleFileSelected" class="form-control" />
+                @if (!string.IsNullOrEmpty(FileName))
+                {
+                    <span class="file-name">📎 @FileName</span>
+                }
+            </div>
+
+            <button class="btn btn-primary btn-register" @onclick="RegisterSensor" disabled="@IsLoading">
+                @(IsLoading ? "Registering..." : "Register Sensor")
+            </button>
+
+            @if (!string.IsNullOrEmpty(RegistrationMessage))
+            {
+                <div class="message @(RegistrationSuccess ? "success" : "error")">
+                    @RegistrationMessage
+                </div>
+            }
+        </div>
+
+        <div class="sensor-list">
+            <h3>Registered Sensors</h3>
+            <div class="sensor-filters">
+                <input placeholder="Filter by device, MAC, or location..."
+                       @bind="FilterText" @bind:event="oninput" class="form-control" />
+            </div>
+            <div class="sensor-items">
+                @if (!FilteredSensors.Any())
+                {
+                    <div class="empty-state">No sensors registered yet. Register your first sensor above.</div>
+                }
+                @foreach (var sensor in FilteredSensors)
+                {
+                    <div class="sensor-item @(sensor.IsActive ? "active" : "inactive")">
+                        <div class="sensor-info">
+                            <span class="sensor-id">@sensor.DeviceId</span>
+                            <span class="sensor-mac">@sensor.MacAddress</span>
+                            <span class="sensor-location">📍 @sensor.Location</span>
+                            <span class="sensor-category">@GetCategoryName(sensor.Category)</span>
+                        </div>
+                        @if (!string.IsNullOrEmpty(sensor.AttachmentPath))
+                        {
+                            <span class="badge badge-green">🔒 Encrypted</span>
+                        }
+                        <div class="sensor-status">
+                            <span class="status-dot @(sensor.IsActive ? "online" : "offline")"></span>
+                            <span class="status-text">@(sensor.IsActive ? "Online" : "Offline")</span>
+                        </div>
+                    </div>
+                }
+            </div>
+            <div class="sensor-count">Total: @FilteredSensors.Count() sensors</div>
+        </div>
+    </div>
+</div>
+
+@code {
+    private SensorRegistrationRequest NewSensor { get; set; } = new();
+    private List<Sensor> RegisteredSensors { get; set; } = new();
+    private string FilterText { get; set; } = string.Empty;
+    private string FileName { get; set; } = string.Empty;
+    private bool IsLoading { get; set; }
+    private string RegistrationMessage { get; set; } = string.Empty;
+    private bool RegistrationSuccess { get; set; }
+    private IBrowserFile? SelectedFile { get; set; }
+
+    private bool MacAddressError =>
+        !string.IsNullOrEmpty(NewSensor.MacAddress) && !IsValidMacAddress(NewSensor.MacAddress);
+
+    private bool LocationError =>
+        string.IsNullOrEmpty(NewSensor.Location) && !string.IsNullOrEmpty(RegistrationMessage);
+
+    private bool CategoryError =>
+        NewSensor.Category == 0 && !string.IsNullOrEmpty(RegistrationMessage);
+
+    private IEnumerable<Sensor> FilteredSensors =>
+        string.IsNullOrEmpty(FilterText)
+            ? RegisteredSensors
+            : RegisteredSensors.Where(s =>
+                s.DeviceId.Contains(FilterText, StringComparison.OrdinalIgnoreCase) ||
+                s.MacAddress.Contains(FilterText, StringComparison.OrdinalIgnoreCase) ||
+                s.Location.Contains(FilterText, StringComparison.OrdinalIgnoreCase));
+
+    protected override async Task OnInitializedAsync()
+    {
+        await LoadSensors();
+    }
+
+    private async Task LoadSensors()
+    {
+        try
+        {
+            RegisteredSensors = await Http.GetFromJsonAsync<List<Sensor>>("api/v1/sensors") ?? new();
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"Error loading sensors: {ex.Message}");
+        }
+    }
+
+    private bool IsValidMacAddress(string mac)
+    {
+        if (string.IsNullOrEmpty(mac)) return false;
+        var parts = mac.Split(':');
+        if (parts.Length != 6) return false;
+        foreach (var part in parts)
+        {
+            if (part.Length != 2) return false;
+            if (!System.Text.RegularExpressions.Regex.IsMatch(part, @"^[0-9A-Fa-f]{2}$")) return false;
+        }
+        return true;
+    }
+
+    private void HandleFileSelected(InputFileChangeEventArgs e)
+    {
+        SelectedFile = e.File;
+        FileName = e.File.Name;
+    }
+
+    private string GetCategoryName(SensorCategory category) => category switch
+    {
+        SensorCategory.Environmental => "🌡️ Environmental",
+        SensorCategory.PowerConsumption => "⚡ Power",
+        SensorCategory.Actuator => "🔧 Actuator",
+        _ => "Unknown"
+    };
+
+    private void GoBack() => Navigation.NavigateTo("/");
+
+    private async Task RegisterSensor()
+    {
+        RegistrationMessage = string.Empty;
+
+        if (!IsValidMacAddress(NewSensor.MacAddress))
+        {
+            RegistrationMessage = "Please enter a valid MAC address";
+            RegistrationSuccess = false;
+            return;
+        }
+
+        if (string.IsNullOrEmpty(NewSensor.Location))
+        {
+            RegistrationMessage = "Location is required";
+            RegistrationSuccess = false;
+            return;
+        }
+
+        if (NewSensor.Category == 0)
+        {
+            RegistrationMessage = "Please select a sensor category";
+            RegistrationSuccess = false;
+            return;
+        }
+
+        IsLoading = true;
+
+        try
+        {
+            var response = await Http.PostAsJsonAsync("api/v1/sensors", NewSensor);
+            if (response.IsSuccessStatusCode)
+            {
+                RegistrationMessage = "✅ Sensor registered successfully!";
+                RegistrationSuccess = true;
+
+                if (SelectedFile != null)
+                {
+                    await UploadFile(NewSensor.MacAddress);
+                }
+
+                NewSensor = new SensorRegistrationRequest();
+                SelectedFile = null;
+                FileName = string.Empty;
+                await LoadSensors();
+            }
+            else
+            {
+                var error = await response.Content.ReadAsStringAsync();
+                RegistrationMessage = $"❌ Registration failed: {error}";
+                RegistrationSuccess = false;
+            }
+        }
+        catch (Exception ex)
+        {
+            RegistrationMessage = $"❌ Error: {ex.Message}";
+            RegistrationSuccess = false;
+        }
+        finally
+        {
+            IsLoading = false;
+        }
+    }
+
+    private async Task UploadFile(string macAddress)
+    {
+        if (SelectedFile == null) return;
+
+        try
+        {
+            var content = new MultipartFormDataContent();
+            var fileContent = new StreamContent(SelectedFile.OpenReadStream(maxAllowedSize: 10 * 1024 * 1024));
+            fileContent.Headers.ContentType = new System.Net.Http.Headers.MediaTypeHeaderValue(SelectedFile.ContentType);
+            content.Add(fileContent, "file", SelectedFile.Name);
+
+            await Http.PostAsync($"api/v1/sensors/{macAddress}/attachment", content);
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"File upload error: {ex.Message}");
+        }
+    }
+
+    // Blazor enum binding workaround — reads/writes the enum via string.
+    private string CategoryString
+    {
+        get => NewSensor.Category == 0 ? "" : ((int)NewSensor.Category).ToString();
+        set
+        {
+            if (int.TryParse(value, out int result))
+                NewSensor.Category = (SensorCategory)result;
+            else
+                NewSensor.Category = 0;
+        }
+    }
+}

@@ -1,0 +1,176 @@
+﻿@page "/bulk-import"
+@using SmartX.Shared.DTOs
+@using Microsoft.AspNetCore.Components.Forms
+@using System.Net.Http.Json
+@inject HttpClient Http
+@inject NavigationManager Navigation
+
+<PageTitle>Smart-X | Bulk Device Import</PageTitle>
+
+<div class="page-container">
+    <div class="page-header">
+        <div>
+            <span class="hero-eyebrow">FILE UPLOAD · DEVICE PARSING</span>
+            <h2>Bulk Device Import</h2>
+            <p class="page-subtitle">
+                Upload a .txt or .csv list of devices. The system parses, validates, and registers each row.
+            </p>
+        </div>
+    </div>
+
+    <div class="bi-grid">
+        <!-- Upload card -->
+        <div class="bi-card">
+            <h3>Upload Device List</h3>
+
+            <div class="format-hint">
+                <div class="fh-title">Expected format</div>
+                <pre class="fh-code">DEVICE_ID,MAC_ADDRESS,LOCATION,CATEGORY
+ESP32-101,AA:BB:CC:DD:EE:10,Hydroponic Zone C,Environmental
+ESP32-102,AA:BB:CC:DD:EE:11,Solar Array Rack 2,PowerConsumption
+ESP32-103,AA:BB:CC:DD:EE:12,Irrigation Valve 4,Actuator</pre>
+            </div>
+
+            <div class="upload-zone">
+                <InputFile OnChange="HandleFileSelected" accept=".txt,.csv" />
+                @if (SelectedFile != null)
+                {
+                    <div class="pending-file">📎 @SelectedFile.Name (@FormatSize(SelectedFile.Size))</div>
+                }
+            </div>
+
+            <button class="btn btn-primary import-btn"
+                    @onclick="ImportFile"
+                    disabled="@(SelectedFile == null || IsImporting)">
+                @(IsImporting ? "Parsing & importing…" : "Import Devices")
+            </button>
+
+            @if (!string.IsNullOrEmpty(StatusMessage))
+            {
+                <div class="message @(StatusSuccess ? "success" : "error")">
+                    @StatusMessage
+                </div>
+            }
+        </div>
+
+        <!-- Results card -->
+        <div class="bi-card">
+            <h3>Import Results</h3>
+
+            @if (Result == null)
+            {
+                <p class="empty-hint">Upload a file to see results.</p>
+            }
+            else
+            {
+                <div class="result-stats">
+                    <div class="rs-item">
+                        <span class="rs-value">@Result.TotalParsed</span>
+                        <span class="rs-label">Parsed</span>
+                    </div>
+                    <div class="rs-item rs-success">
+                        <span class="rs-value">@Result.Imported</span>
+                        <span class="rs-label">Imported</span>
+                    </div>
+                    <div class="rs-item rs-warn">
+                        <span class="rs-value">@Result.Skipped</span>
+                        <span class="rs-label">Skipped</span>
+                    </div>
+                </div>
+
+                @if (Result.Devices.Any())
+                {
+                    <h4 class="result-subtitle">Imported Devices</h4>
+                    <div class="device-list">
+                        @foreach (var d in Result.Devices)
+                        {
+                            <div class="device-row">
+                                <span class="dr-id">@d.DeviceId</span>
+                                <span class="dr-mac">@d.MacAddress</span>
+                                <span class="dr-loc">@d.Location</span>
+                                <span class="dr-cat">@d.Category</span>
+                            </div>
+                        }
+                    </div>
+                }
+
+                @if (Result.Errors.Any())
+                {
+                    <h4 class="result-subtitle">Errors</h4>
+                    <div class="error-list">
+                        @foreach (var e in Result.Errors)
+                        {
+                            <div class="error-row">⚠ @e</div>
+                        }
+                    </div>
+                }
+
+                <button class="btn btn-secondary view-btn" @onclick="GoToIngestion">
+                    View in Ingestion →
+                </button>
+            }
+        </div>
+    </div>
+</div>
+
+@code {
+    private IBrowserFile? SelectedFile { get; set; }
+    private BulkImportResult? Result { get; set; }
+    private bool IsImporting { get; set; }
+    private string StatusMessage { get; set; } = "";
+    private bool StatusSuccess { get; set; }
+
+    private void HandleFileSelected(InputFileChangeEventArgs e)
+    {
+        SelectedFile = e.File;
+    }
+
+    private async Task ImportFile()
+    {
+        if (SelectedFile == null) return;
+
+        IsImporting = true;
+        StatusMessage = "";
+        Result = null;
+
+        try
+        {
+            var content = new MultipartFormDataContent();
+            var stream = SelectedFile.OpenReadStream(maxAllowedSize: 5 * 1024 * 1024);
+            var streamContent = new StreamContent(stream);
+            streamContent.Headers.ContentType = new System.Net.Http.Headers.MediaTypeHeaderValue("text/plain");
+            content.Add(streamContent, "file", SelectedFile.Name);
+
+            var response = await Http.PostAsync("api/v1/sensors/bulk-import", content);
+
+            if (response.IsSuccessStatusCode)
+            {
+                Result = await response.Content.ReadFromJsonAsync<BulkImportResult>();
+                StatusMessage = $"✅ Parsed {Result?.TotalParsed} rows, imported {Result?.Imported} devices.";
+                StatusSuccess = true;
+                SelectedFile = null;
+            }
+            else
+            {
+                var body = await response.Content.ReadAsStringAsync();
+                StatusMessage = $"❌ Import failed: {body}";
+                StatusSuccess = false;
+            }
+        }
+        catch (Exception ex)
+        {
+            StatusMessage = $"❌ {ex.Message}";
+            StatusSuccess = false;
+        }
+        finally
+        {
+            IsImporting = false;
+        }
+    }
+
+    private void GoToIngestion() => Navigation.NavigateTo("/ingestion");
+
+    private string FormatSize(long bytes) => bytes < 1024 ? $"{bytes} B"
+        : bytes < 1024 * 1024 ? $"{bytes / 1024.0:F1} KB"
+        : $"{bytes / (1024.0 * 1024.0):F1} MB";
+}

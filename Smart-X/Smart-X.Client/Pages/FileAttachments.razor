@@ -1,0 +1,185 @@
+﻿@page "/attachments"
+@using SmartX.Shared.Models
+@using Microsoft.AspNetCore.Components.Forms
+@inject HttpClient Http
+
+<PageTitle>Smart-X | File Attachments</PageTitle>
+
+<div class="page-container">
+    <div class="page-header">
+        <div>
+            <span class="hero-eyebrow">MEDIA / LOG ATTACHMENT</span>
+            <h2>Attach files to a sensor profile</h2>
+            <p class="page-subtitle">
+                Config files, deployment photos or hardware logs — streamed to the API as multipart, encrypted at rest.
+            </p>
+        </div>
+    </div>
+
+    <div class="attach-layout">
+        <!-- Target selector -->
+        <div class="attach-card">
+            <div class="form-group">
+                <label>Target sensor profile</label>
+                <select @bind="SelectedMac" class="form-control">
+                    <option value="">Choose a sensor…</option>
+                    @foreach (var s in Sensors)
+                    {
+                        <option value="@s.MacAddress">@s.MacAddress — @s.DeviceId</option>
+                    }
+                </select>
+            </div>
+
+            <!-- Drop zone -->
+            <div class="drop-zone @(IsDragging ? "dragging" : "")"
+                 ondragover="event.preventDefault();"
+                 @ondragover:preventDefault
+                 @ondragenter="() => IsDragging = true"
+                 @ondragleave="() => IsDragging = false"
+                 @ondrop="HandleDrop">
+                <div class="drop-icon">⬆</div>
+                <div class="drop-title">Drop files or click to browse</div>
+                <div class="drop-sub">OpenFileDialog · multipart/form-data · max 25 MB per file</div>
+
+                <InputFile OnChange="HandleFileSelected" multiple class="hidden-input" />
+            </div>
+
+            @if (SelectedFile != null)
+            {
+                <div class="pending-file">
+                    <div class="file-name">📎 @SelectedFile.Name</div>
+                    <div class="file-size">@FormatSize(SelectedFile.Size)</div>
+                </div>
+            }
+
+            <button class="btn btn-primary attach-btn"
+                    @onclick="UploadFile"
+                    disabled="@(IsUploading || SelectedFile == null || string.IsNullOrEmpty(SelectedMac))">
+                @(IsUploading ? "Uploading…" : "Upload & encrypt")
+            </button>
+
+            @if (!string.IsNullOrEmpty(StatusMessage))
+            {
+                <div class="message @(StatusSuccess ? "success" : "error")">
+                    @StatusMessage
+                </div>
+            }
+        </div>
+
+        <!-- List of uploaded files -->
+        <div class="attach-card">
+            <h3>Uploaded attachments</h3>
+            @if (string.IsNullOrEmpty(SelectedMac))
+            {
+                <p class="empty-hint">Select a sensor to view its attachments.</p>
+            }
+            else if (Attachments.Count == 0)
+            {
+                <p class="empty-hint">No files uploaded for this sensor yet.</p>
+            }
+            else
+            {
+                @foreach (var file in Attachments)
+                {
+                    <div class="uploaded-file">
+                        <div class="file-name">📄 @file</div>
+                        <span class="badge badge-green">🔒 AES-256</span>
+                    </div>
+                }
+            }
+        </div>
+    </div>
+</div>
+
+@code {
+    private List<Sensor> Sensors { get; set; } = new();
+    private List<string> Attachments { get; set; } = new();
+
+    private string SelectedMac { get; set; } = "";
+    private IBrowserFile? SelectedFile { get; set; }
+    private bool IsDragging { get; set; }
+    private bool IsUploading { get; set; }
+    private string StatusMessage { get; set; } = "";
+    private bool StatusSuccess { get; set; }
+
+    protected override async Task OnInitializedAsync()
+    {
+        try
+        {
+            Sensors = await Http.GetFromJsonAsync<List<Sensor>>("api/v1/sensors") ?? new();
+        }
+        catch { }
+    }
+
+    private async Task OnSensorChanged()
+    {
+        await LoadAttachments();
+    }
+
+    private async Task LoadAttachments()
+    {
+        if (string.IsNullOrEmpty(SelectedMac)) return;
+        try
+        {
+            var encoded = Uri.EscapeDataString(SelectedMac);
+            Attachments = await Http.GetFromJsonAsync<List<string>>($"api/v1/sensors/{encoded}/attachments") ?? new();
+        }
+        catch { Attachments = new(); }
+    }
+
+    private void HandleFileSelected(InputFileChangeEventArgs e)
+    {
+        SelectedFile = e.File;
+    }
+
+    private void HandleDrop(DragEventArgs e)
+    {
+        IsDragging = false;
+    }
+
+    private async Task UploadFile()
+    {
+        if (SelectedFile == null || string.IsNullOrEmpty(SelectedMac)) return;
+
+        IsUploading = true;
+        StatusMessage = "";
+
+        try
+        {
+            var content = new MultipartFormDataContent();
+            var stream = SelectedFile.OpenReadStream(maxAllowedSize: 25 * 1024 * 1024);
+            var streamContent = new StreamContent(stream);
+            streamContent.Headers.ContentType = new System.Net.Http.Headers.MediaTypeHeaderValue(SelectedFile.ContentType);
+            content.Add(streamContent, "file", SelectedFile.Name);
+
+            var encoded = Uri.EscapeDataString(SelectedMac);
+            var response = await Http.PostAsync($"api/v1/sensors/{encoded}/attachment", content);
+
+            if (response.IsSuccessStatusCode)
+            {
+                StatusMessage = $"✅ {SelectedFile.Name} uploaded and encrypted.";
+                StatusSuccess = true;
+                SelectedFile = null;
+                await LoadAttachments();
+            }
+            else
+            {
+                StatusMessage = $"❌ Upload failed: {response.StatusCode}";
+                StatusSuccess = false;
+            }
+        }
+        catch (Exception ex)
+        {
+            StatusMessage = $"❌ {ex.Message}";
+            StatusSuccess = false;
+        }
+        finally
+        {
+            IsUploading = false;
+        }
+    }
+
+    private string FormatSize(long bytes) => bytes < 1024 ? $"{bytes} B"
+        : bytes < 1024 * 1024 ? $"{bytes / 1024.0:F1} KB"
+        : $"{bytes / (1024.0 * 1024.0):F1} MB";
+}

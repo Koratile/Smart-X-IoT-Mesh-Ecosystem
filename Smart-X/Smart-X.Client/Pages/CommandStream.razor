@@ -1,0 +1,562 @@
+﻿@page "/command-stream"
+@implements IDisposable
+@using SmartX.Shared.Models
+@using SmartX.Shared.DTOs
+@using System.Net.Http.Json
+@inject HttpClient Http
+
+<PageTitle>Smart-X | Command Stream</PageTitle>
+
+<div class="page-container">
+    <div class="page-header">
+        <div>
+            <span class="hero-eyebrow">REAL-TIME PROCESSING · PART 2</span>
+            <h2>Real-Time Command Stream</h2>
+            <p class="page-subtitle">
+                Live telemetry queue, manual override commands, and stack-based undo history.
+            </p>
+        </div>
+    </div>
+
+    <!-- STATS -->
+    <div class="cmd-stats">
+        <div class="cmd-stat">
+            <span class="cmd-stat-value">@QueueDepth</span>
+            <span class="cmd-stat-label">Queue Depth</span>
+        </div>
+        <div class="cmd-stat">
+            <span class="cmd-stat-value">@StackDepth</span>
+            <span class="cmd-stat-label">Undo Stack</span>
+        </div>
+        <div class="cmd-stat">
+            <span class="cmd-stat-value">@UniqueCommandTypes</span>
+            <span class="cmd-stat-label">Unique Command Types</span>
+        </div>
+        <div class="cmd-stat">
+            <span class="cmd-stat-value">@Commands.Count</span>
+            <span class="cmd-stat-label">Commands This Session</span>
+        </div>
+    </div>
+
+    <!-- SEARCH / FILTER BAR -->
+    <div class="cmd-filters">
+        <div class="filter-group">
+            <label>Search Devices</label>
+            <input class="form-control"
+                   placeholder="Search by device ID, MAC, or location…"
+                   @bind="SearchText"
+                   @bind:event="oninput" />
+        </div>
+        <div class="filter-group">
+            <label>Filter by Category</label>
+            <select class="form-control" @bind="SelectedCategory" @bind:event="onchange">
+                <option value="">All Categories</option>
+                <option value="Environmental">Environmental</option>
+                <option value="PowerConsumption">Power Consumption</option>
+                <option value="Actuator">Actuator</option>
+            </select>
+        </div>
+        <div class="filter-group">
+            <label>Filter by Alert State</label>
+            <select class="form-control" @bind="SelectedAlertState" @bind:event="onchange">
+                <option value="">All States</option>
+                <option value="anomaly">Anomalies Only</option>
+                <option value="normal">Normal Only</option>
+            </select>
+        </div>
+        <div class="filter-group">
+            <label>Queue Search</label>
+            <input class="form-control"
+                   placeholder="Filter queue packets…"
+                   @bind="QueueFilterText"
+                   @bind:event="oninput" />
+        </div>
+    </div>
+
+    <!-- MAIN GRID -->
+    <div class="cmd-grid">
+
+        <!-- LEFT: Queue viewer -->
+        <div class="cmd-card">
+            <div class="cmd-card-header">
+                <span class="cmd-card-title">📥 Ingestion Queue · FIFO</span>
+                <button class="btn-small" @onclick="RefreshQueue">↻ Refresh</button>
+            </div>
+            <div class="cmd-card-body">
+                @if (QueuePackets.Count == 0)
+                {
+                    <p class="cmd-empty">Queue empty. Send telemetry to populate.</p>
+                }
+                else
+                {
+                    @foreach (var p in FilteredQueuePackets)
+                    {
+                        <div class="queue-item @(p.IsAnomaly ? "queue-alert" : "")">
+                            <div class="qi-device">@p.DeviceId</div>
+                            <div class="qi-type">@p.SensorType</div>
+                            <div class="qi-value">
+                                @if (p.IsBoolean)
+                                {
+                                    <span>@p.BoolValue</span>
+                                }
+                                else
+                                {
+                                    <span>@p.NumericValue.ToString("F1")</span>
+                                }
+                            </div>
+                            <div class="qi-time">@p.Timestamp.ToLocalTime().ToString("HH:mm:ss")</div>
+                        </div>
+                    }
+                }
+            </div>
+        </div>
+
+        <!-- RIGHT: Commands -->
+        <div class="cmd-card">
+            <div class="cmd-card-header">
+                <span class="cmd-card-title">⚡ Issue Command</span>
+            </div>
+            <div class="cmd-card-body">
+                <div class="form-group">
+                    <label>Target Device</label>
+                    <select @bind="NewCommand.DeviceId" @bind:event="onchange" class="form-control">
+                        <option value="">Select a device…</option>
+                        @foreach (var s in FilteredSensors)
+                        {
+                            <option value="@s.DeviceId">@s.DeviceId — @s.Location</option>
+                        }
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Command</label>
+                    <div class="cmd-buttons">
+                        <button class="cmd-pick-btn @(NewCommand.CommandType == "TriggerPump" ? "active" : "")"
+                                @onclick='() => SetCommand("TriggerPump")'>
+                            💧 Trigger Pump
+                        </button>
+                        <button class="cmd-pick-btn @(NewCommand.CommandType == "ToggleRelay" ? "active" : "")"
+                                @onclick='() => SetCommand("ToggleRelay")'>
+                            ⚡ Toggle Relay
+                        </button>
+                        <button class="cmd-pick-btn @(NewCommand.CommandType == "OpenValve" ? "active" : "")"
+                                @onclick='() => SetCommand("OpenValve")'>
+                            🔓 Open Valve
+                        </button>
+                        <button class="cmd-pick-btn @(NewCommand.CommandType == "CloseValve" ? "active" : "")"
+                                @onclick='() => SetCommand("CloseValve")'>
+                            🔒 Close Valve
+                        </button>
+                    </div>
+                </div>
+
+                <button class="btn btn-primary cmd-issue-btn"
+                        @onclick="IssueCommand"
+                        disabled="@(string.IsNullOrEmpty(NewCommand.DeviceId) || string.IsNullOrEmpty(NewCommand.CommandType))">
+                    ➤ Issue Command
+                </button>
+
+                @if (!string.IsNullOrEmpty(StatusMessage))
+                {
+                    <div class="message @(StatusSuccess ? "success" : "error")">
+                        @StatusMessage
+                    </div>
+                }
+            </div>
+        </div>
+
+        <!-- BOTTOM LEFT: Undo stack -->
+        <div class="cmd-card">
+            <div class="cmd-card-header">
+                <span class="cmd-card-title">↩ Undo Stack · LIFO</span>
+                <button class="btn-small"
+                        @onclick="UndoLast"
+                        disabled="@(StackDepth == 0)">
+                    Undo Last
+                </button>
+            </div>
+            <div class="cmd-card-body">
+                @if (StackCommands.Count == 0)
+                {
+                    <p class="cmd-empty">No commands to undo.</p>
+                }
+                else
+                {
+                    @foreach (var c in StackCommands)
+                    {
+                        <div class="stack-item @(c.Undone ? "stack-undone" : "")">
+                            <div class="si-top">
+                                <span class="si-device">@c.DeviceId</span>
+                                <span class="si-type">@c.CommandType</span>
+                            </div>
+                            <div class="si-bottom">
+                                <span class="si-time">@c.IssuedAt.ToLocalTime().ToString("HH:mm:ss")</span>
+                                @if (c.Undone)
+                                {
+                                    <span class="si-badge">UNDONE</span>
+                                }
+                            </div>
+                        </div>
+                    }
+                }
+            </div>
+        </div>
+
+        <!-- BOTTOM RIGHT: Full log -->
+        <div class="cmd-card">
+            <div class="cmd-card-header">
+                <span class="cmd-card-title">📜 Command Log</span>
+            </div>
+            <div class="cmd-card-body">
+                @if (Commands.Count == 0)
+                {
+                    <p class="cmd-empty">No commands issued yet.</p>
+                }
+                else
+                {
+                    @foreach (var c in Commands.OrderByDescending(c => c.IssuedAt))
+                    {
+                        <div class="log-item">
+                            <span class="li-time">@c.IssuedAt.ToLocalTime().ToString("HH:mm:ss")</span>
+                            <span class="li-device">@c.DeviceId</span>
+                            <span class="li-type">@c.CommandType</span>
+                            @if (c.Undone)
+                            {
+                                <span class="li-undone">↩ undone</span>
+                            }
+                        </div>
+                    }
+                }
+            </div>
+        </div>
+
+        <!-- PRIORITY QUEUE PANEL -->
+        <div class="cmd-card">
+            <div class="cmd-card-header">
+                <span class="cmd-card-title">🚨 Priority Alerts · Highest First</span>
+                <button class="btn-small" @onclick="RefreshPriority">↻</button>
+            </div>
+            <div class="cmd-card-body">
+                @if (PriorityAlerts.Count == 0)
+                {
+                    <p class="cmd-empty">No anomalies yet.</p>
+                }
+                else
+                {
+                    @foreach (var a in PriorityAlerts)
+                    {
+                        <div class="priority-item sev-@a.Severity.ToString().ToLower()">
+                            <span class="pi-badge">@a.Severity</span>
+                            <span class="pi-device">@a.DeviceId</span>
+                            <span class="pi-location">@a.Location</span>
+                            <span class="pi-value">@(a.IsBoolean ? a.BoolValue.ToString() : a.NumericValue.ToString("F1"))</span>
+                        </div>
+                    }
+                }
+            </div>
+        </div>
+
+        <!-- TIMELINE PANEL -->
+        <div class="cmd-card">
+            <div class="cmd-card-header">
+                <span class="cmd-card-title">📅 Timeline · Sorted by Timestamp</span>
+                <button class="btn-small" @onclick="RefreshTimeline">↻</button>
+            </div>
+            <div class="cmd-card-body">
+                @if (Timeline.Count == 0)
+                {
+                    <p class="cmd-empty">No timeline entries yet.</p>
+                }
+                else
+                {
+                    @foreach (var t in Timeline)
+                    {
+                        <div class="timeline-item">
+                            <span class="ti-time">@t.Timestamp.ToLocalTime().ToString("HH:mm:ss")</span>
+                            <span class="ti-device">@t.DeviceId</span>
+                            <span class="ti-sev">@t.Severity</span>
+                        </div>
+                    }
+                }
+            </div>
+        </div>
+
+        <!-- DISCONNECTED PANEL -->
+        <div class="cmd-card">
+            <div class="cmd-card-header">
+                <span class="cmd-card-title">🔌 Disconnected · Unique</span>
+                <button class="btn-small" @onclick="RefreshDisconnected">↻</button>
+            </div>
+            <div class="cmd-card-body">
+                @if (DisconnectedDevices.Count == 0)
+                {
+                    <p class="cmd-empty">All devices online.</p>
+                }
+                else
+                {
+                    @foreach (var mac in DisconnectedDevices)
+                    {
+                        <div class="disconnected-item">
+                            <span class="di-dot"></span>
+                            <span class="di-mac">@mac</span>
+                        </div>
+                    }
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
+@code {
+    private List<Sensor> Sensors { get; set; } = new();
+    private List<StreamPacket> QueuePackets { get; set; } = new();
+    private List<DeviceCommand> StackCommands { get; set; } = new();
+    private List<DeviceCommand> Commands { get; set; } = new();
+
+    private int QueueDepth { get; set; }
+    private int StackDepth { get; set; }
+    private int UniqueCommandTypes { get; set; }
+
+    private DeviceCommand NewCommand { get; set; } = new();
+    private string StatusMessage { get; set; } = "";
+    private bool StatusSuccess { get; set; }
+
+    private string SearchText { get; set; } = "";
+    private string SelectedCategory { get; set; } = "";
+    private string SelectedAlertState { get; set; } = "";
+    private string QueueFilterText { get; set; } = "";
+
+    private Timer? _refreshTimer;
+
+    protected override async Task OnInitializedAsync()
+    {
+        await LoadSensors();
+        await RefreshAll();
+
+        _refreshTimer = new Timer(async _ => await InvokeAsync(async () =>
+        {
+            await RefreshAll();
+            StateHasChanged();
+        }), null, TimeSpan.FromSeconds(3), TimeSpan.FromSeconds(3));
+    }
+
+    private async Task LoadSensors()
+    {
+        try
+        {
+            Sensors = await Http.GetFromJsonAsync<List<Sensor>>("api/v1/sensors") ?? new();
+        }
+        catch { }
+    }
+
+    private async Task RefreshAll()
+    {
+        await RefreshQueue();
+        await RefreshStack();
+        await RefreshCommands();
+        await RefreshStats();
+        await RefreshPriority();
+        await RefreshTimeline();
+        await RefreshDisconnected();
+    }
+
+    private async Task RefreshQueue()
+    {
+        try
+        {
+            var response = await Http.GetFromJsonAsync<QueueResponse>("api/v1/command-stream/queue");
+            QueuePackets = response?.Packets ?? new();
+            QueueDepth = response?.Depth ?? 0;
+        }
+        catch { }
+    }
+
+    private async Task RefreshStack()
+    {
+        try
+        {
+            var response = await Http.GetFromJsonAsync<StackResponse>("api/v1/command-stream/stack");
+            StackCommands = response?.Commands ?? new();
+            StackDepth = response?.Depth ?? 0;
+        }
+        catch { }
+    }
+
+    private async Task RefreshCommands()
+    {
+        try
+        {
+            Commands = await Http.GetFromJsonAsync<List<DeviceCommand>>("api/v1/command-stream/commands") ?? new();
+        }
+        catch { }
+    }
+
+    private async Task RefreshStats()
+    {
+        try
+        {
+            var stats = await Http.GetFromJsonAsync<StatsResponse>("api/v1/command-stream/stats");
+            if (stats != null) UniqueCommandTypes = stats.UniqueCommandTypes;
+        }
+        catch { }
+    }
+
+    private void SetCommand(string type)
+    {
+        NewCommand.CommandType = type;
+    }
+
+    private async Task IssueCommand()
+    {
+        StatusMessage = "";
+
+        if (string.IsNullOrEmpty(NewCommand.DeviceId) || string.IsNullOrEmpty(NewCommand.CommandType))
+        {
+            StatusMessage = "Select a device and a command.";
+            StatusSuccess = false;
+            return;
+        }
+
+        try
+        {
+            var sensor = Sensors.FirstOrDefault(s => s.DeviceId == NewCommand.DeviceId);
+            NewCommand.MacAddress = sensor?.MacAddress ?? "";
+
+            var response = await Http.PostAsJsonAsync("api/v1/command-stream/issue", NewCommand);
+
+            if (response.IsSuccessStatusCode)
+            {
+                StatusMessage = $"✅ {NewCommand.CommandType} issued to {NewCommand.DeviceId}";
+                StatusSuccess = true;
+                NewCommand = new DeviceCommand();
+                await RefreshAll();
+            }
+            else
+            {
+                StatusMessage = "❌ Failed to issue command.";
+                StatusSuccess = false;
+            }
+        }
+        catch (Exception ex)
+        {
+            StatusMessage = $"❌ {ex.Message}";
+            StatusSuccess = false;
+        }
+    }
+
+    private async Task UndoLast()
+    {
+        try
+        {
+            var response = await Http.PostAsync("api/v1/command-stream/undo", null);
+            if (response.IsSuccessStatusCode)
+            {
+                await RefreshAll();
+            }
+        }
+        catch { }
+    }
+
+    private List<AlertRecord> PriorityAlerts { get; set; } = new();
+    private List<AlertRecord> Timeline { get; set; } = new();
+    private List<string> DisconnectedDevices { get; set; } = new();
+
+    private async Task RefreshPriority()
+    {
+        try
+        {
+            PriorityAlerts = await Http.GetFromJsonAsync<List<AlertRecord>>("api/v1/command-stream/priority") ?? new();
+        }
+        catch { }
+    }
+
+    private async Task RefreshTimeline()
+    {
+        try
+        {
+            Timeline = await Http.GetFromJsonAsync<List<AlertRecord>>("api/v1/command-stream/timeline") ?? new();
+        }
+        catch { }
+    }
+
+    private async Task RefreshDisconnected()
+    {
+        try
+        {
+            var response = await Http.GetFromJsonAsync<DisconnectedResponse>("api/v1/command-stream/disconnected");
+            DisconnectedDevices = response?.Devices ?? new();
+        }
+        catch { }
+    }
+
+    public class QueueResponse
+    {
+        public int Depth { get; set; }
+        public List<StreamPacket> Packets { get; set; } = new();
+    }
+
+    public class StackResponse
+    {
+        public int Depth { get; set; }
+        public List<DeviceCommand> Commands { get; set; } = new();
+    }
+
+    public class StatsResponse
+    {
+        public int QueueDepth { get; set; }
+        public int StackDepth { get; set; }
+        public int UniqueCommandTypes { get; set; }
+    }
+
+    public class DisconnectedResponse
+    {
+        public int Count { get; set; }
+        public List<string> Devices { get; set; } = new();
+    }
+
+    public void Dispose()
+    {
+        _refreshTimer?.Dispose();
+        _refreshTimer = null;
+    }
+
+    private IEnumerable<Sensor> FilteredSensors =>
+        Sensors.Where(s =>
+        {
+            if (!string.IsNullOrEmpty(SearchText))
+            {
+                var q = SearchText.ToLowerInvariant();
+                if (!s.DeviceId.ToLowerInvariant().Contains(q) &&
+                    !s.MacAddress.ToLowerInvariant().Contains(q) &&
+                    !s.Location.ToLowerInvariant().Contains(q))
+                    return false;
+            }
+
+            if (!string.IsNullOrEmpty(SelectedCategory) &&
+                s.Category.ToString() != SelectedCategory)
+                return false;
+
+            return true;
+        });
+
+    private IEnumerable<StreamPacket> FilteredQueuePackets =>
+        QueuePackets
+            .Where(p =>
+            {
+                if (!string.IsNullOrEmpty(QueueFilterText))
+                {
+                    var q = QueueFilterText.ToLowerInvariant();
+                    if (!p.DeviceId.ToLowerInvariant().Contains(q) &&
+                        !p.Location.ToLowerInvariant().Contains(q))
+                        return false;
+                }
+
+                if (SelectedAlertState == "anomaly" && !p.IsAnomaly)
+                    return false;
+                if (SelectedAlertState == "normal" && p.IsAnomaly)
+                    return false;
+
+                return true;
+            })
+            .Reverse();
+}

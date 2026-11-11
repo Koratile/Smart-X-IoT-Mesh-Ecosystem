@@ -1,0 +1,321 @@
+﻿@page "/dashboard"
+@using SmartX.Shared.Models
+@using SmartX.Shared.DTOs
+@inject HttpClient Http
+@inject NavigationManager Navigation
+
+<PageTitle>Smart-X | Telemetry Dashboard</PageTitle>
+
+<div class="dashboard-container">
+    <div class="page-header">
+        <h2>📊 Real-Time Telemetry Dashboard</h2>
+        <button class="btn-back" @onclick="GoBack">← Back</button>
+    </div>
+
+    <div class="stats-banner">
+        <div class="stat-item">
+            <span class="stat-value">@Stats.TotalSensors</span>
+            <span class="stat-label">Total Sensors</span>
+        </div>
+        <div class="stat-item">
+            <span class="stat-value">@Stats.TotalPackets</span>
+            <span class="stat-label">Total Packets</span>
+        </div>
+        <div class="stat-item">
+            <span class="stat-value @(Stats.AnomalyCount > 0 ? "stat-alert" : "")">@Stats.AnomalyCount</span>
+            <span class="stat-label">Anomalies</span>
+        </div>
+        <div class="stat-item">
+            <span class="stat-value">@Stats.AnomalyPercentage.ToString("F1")%</span>
+            <span class="stat-label">Anomaly Rate</span>
+        </div>
+    </div>
+
+    <div class="dashboard-controls">
+        <div class="filter-group">
+            <label>Filter by Category:</label>
+            <select @bind="SelectedCategory" class="form-control">
+                <option value="0">All Categories</option>
+                <option value="1">🌡️ Environmental</option>
+                <option value="2">⚡ Power Consumption</option>
+                <option value="3">🔧 Actuator</option>
+            </select>
+        </div>
+        <div class="filter-group">
+            <label>Status:</label>
+            <select @bind="SelectedStatus" class="form-control">
+                <option value="all">All</option>
+                <option value="anomaly">Anomalies Only</option>
+                <option value="normal">Normal Only</option>
+            </select>
+        </div>
+        <button class="btn btn-primary" @onclick="RefreshData">🔄 Refresh</button>
+        <button class="btn btn-secondary" @onclick="ToggleAutoRefresh">
+            @(AutoRefreshEnabled ? "⏸️ Pause" : "▶️ Auto-Refresh")
+        </button>
+    </div>
+
+    @if (IsLoading)
+    {
+        <div class="loading-state">
+            <div class="spinner"></div>
+            <p>Loading telemetry data...</p>
+        </div>
+    }
+    else if (!FilteredPackets.Any())
+    {
+        <div class="empty-state">
+            <p>No telemetry data available. Register sensors to begin monitoring.</p>
+        </div>
+    }
+    else
+    {
+        <div class="telemetry-grid">
+            @foreach (var packet in FilteredPackets)
+            {
+                <div class="telemetry-card @GetCardClass(packet)">
+                    <div class="card-header">
+                        <span class="device-id">@packet.DeviceId</span>
+                        <span class="severity-badge @GetSeverityClass(packet.Severity)">
+                            @packet.Severity
+                        </span>
+                    </div>
+                    <div class="card-body">
+                        <div class="sensor-location">📍 @packet.Location</div>
+                        <div class="sensor-category">@GetCategoryName(packet.SensorType)</div>
+
+                        <div class="value-display">
+                            @if (packet.IsBoolean)
+                            {
+                                <span class="value">@packet.BoolValue</span>
+                            }
+                            else
+                            {
+                                <span class="value">@packet.NumericValue.ToString("F1")</span>
+                            }
+                            <span class="unit">@GetUnit(packet.SensorType)</span>
+                        </div>
+
+                        <div class="sparkline">
+                            <div class="sparkline-bar" style="width: @GetValuePercentage(packet)%"></div>
+                        </div>
+                    </div>
+                    <div class="card-footer">
+                        <span class="timestamp">@packet.Timestamp.ToLocalTime().ToString("HH:mm:ss")</span>
+                        <span class="mac-address">@packet.MacAddress</span>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+
+    <div class="health-scores-section">
+        <h3>💚 Sensor Health Scores</h3>
+        <div class="health-scores-grid">
+            @foreach (var sensor in SensorHealthScores)
+            {
+                <div class="health-score-card @(sensor.HealthScore >= 80 ? "healthy" : sensor.HealthScore >= 50 ? "warning" : "critical")">
+                    <div class="health-device">@sensor.DeviceId</div>
+                    <div class="health-score-bar">
+                        <div class="health-score-fill" style="width: @sensor.HealthScore%"></div>
+                    </div>
+                    <div class="health-score-value">@sensor.HealthScore%</div>
+                    <div class="health-streak">🔥 @sensor.StreakCount reading streak</div>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+@code {
+    private SensorStats Stats { get; set; } = new();
+
+    // ── All packets now stored as non-boxing AlertRecord ──
+    private List<AlertRecord> AllPackets { get; set; } = new();
+
+    private List<SensorHealthScore> SensorHealthScores { get; set; } = new();
+    private int SelectedCategory { get; set; } = 0;
+    private string SelectedStatus { get; set; } = "all";
+    private bool IsLoading { get; set; } = true;
+    private bool AutoRefreshEnabled { get; set; } = true;
+    private Timer? _autoRefreshTimer;
+
+    // ── Filter computed on the AlertRecord list ──
+    private IEnumerable<AlertRecord> FilteredPackets =>
+        AllPackets
+            .Where(p => SelectedCategory == 0 || (int)p.SensorType == SelectedCategory)
+            .Where(p => SelectedStatus switch
+            {
+                "anomaly" => p.IsAnomaly,
+                "normal" => !p.IsAnomaly,
+                _ => true
+            })
+            .OrderByDescending(p => p.Timestamp)
+            .Take(50);
+
+    protected override async Task OnInitializedAsync()
+    {
+        await LoadData();
+        StartAutoRefresh();
+    }
+
+    private async Task LoadData()
+    {
+        IsLoading = true;
+        try
+        {
+            Stats = await Http.GetFromJsonAsync<SensorStats>("api/v1/sensors/stats") ?? new SensorStats();
+
+            var sensors = await Http.GetFromJsonAsync<List<Sensor>>("api/v1/sensors") ?? new();
+
+            // Fetch telemetry as AlertRecord (non-generic DTO)
+            var packets = new List<AlertRecord>();
+            foreach (var sensor in sensors)
+            {
+                try
+                {
+                    var history = await Http.GetFromJsonAsync<List<AlertRecord>>($"api/v1/telemetry/{sensor.DeviceId}");
+                    if (history != null)
+                    {
+                        packets.AddRange(history);
+                    }
+                }
+                catch { /* Skip if no telemetry */ }
+            }
+
+            AllPackets = packets;
+            CalculateHealthScores(sensors);
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"Error loading data: {ex.Message}");
+        }
+        finally
+        {
+            IsLoading = false;
+        }
+    }
+
+    private void CalculateHealthScores(List<Sensor> sensors)
+    {
+        SensorHealthScores.Clear();
+
+        foreach (var sensor in sensors)
+        {
+            var sensorPackets = AllPackets.Where(p => p.MacAddress == sensor.MacAddress).ToList();
+            if (!sensorPackets.Any()) continue;
+
+            var anomalyCount = sensorPackets.Count(p => p.IsAnomaly);
+            var totalCount = sensorPackets.Count;
+            var healthScore = totalCount > 0 ? (int)((1 - (double)anomalyCount / totalCount) * 100) : 100;
+
+            var streak = 0;
+            foreach (var packet in sensorPackets.OrderByDescending(p => p.Timestamp))
+            {
+                if (packet.IsAnomaly) break;
+                streak++;
+            }
+
+            SensorHealthScores.Add(new SensorHealthScore
+            {
+                DeviceId = sensor.DeviceId,
+                MacAddress = sensor.MacAddress,
+                HealthScore = healthScore,
+                StreakCount = streak
+            });
+        }
+    }
+
+    private async Task RefreshData()
+    {
+        await LoadData();
+    }
+
+    private void ToggleAutoRefresh()
+    {
+        AutoRefreshEnabled = !AutoRefreshEnabled;
+        if (AutoRefreshEnabled)
+        {
+            StartAutoRefresh();
+        }
+        else
+        {
+            _autoRefreshTimer?.Dispose();
+        }
+    }
+
+    private void StartAutoRefresh()
+    {
+        _autoRefreshTimer?.Dispose();
+        _autoRefreshTimer = new Timer(async _ =>
+        {
+            await InvokeAsync(async () =>
+            {
+                await LoadData();
+                StateHasChanged();
+            });
+        }, null, TimeSpan.FromSeconds(5), TimeSpan.FromSeconds(5));
+    }
+
+    private string GetCardClass(AlertRecord packet)
+    {
+        if (packet.Severity == AnomalySeverity.Critical) return "card-critical";
+        if (packet.Severity == AnomalySeverity.Low) return "card-warning";
+        return "card-normal";
+    }
+
+    private string GetSeverityClass(AnomalySeverity severity)
+    {
+        return severity switch
+        {
+            AnomalySeverity.Critical => "severity-critical",
+            AnomalySeverity.Low => "severity-warning",
+            AnomalySeverity.Medium => "severity-medium",
+            _ => "severity-normal"
+        };
+    }
+
+    private string GetCategoryName(SensorCategory category)
+    {
+        return category switch
+        {
+            SensorCategory.Environmental => "🌡️ Environmental",
+            SensorCategory.PowerConsumption => "⚡ Power",
+            SensorCategory.Actuator => "🔧 Actuator",
+            _ => "Unknown"
+        };
+    }
+
+    private string GetUnit(SensorCategory category)
+    {
+        return category switch
+        {
+            SensorCategory.Environmental => "°C",
+            SensorCategory.PowerConsumption => "W",
+            SensorCategory.Actuator => "",
+            _ => ""
+        };
+    }
+
+    private int GetValuePercentage(AlertRecord packet)
+    {
+        if (packet.IsBoolean) return 50;
+
+        return packet.SensorType switch
+        {
+            SensorCategory.Environmental => (int)Math.Min(100, (packet.NumericValue / 50) * 100),
+            SensorCategory.PowerConsumption => (int)Math.Min(100, (packet.NumericValue / 300) * 100),
+            _ => 50
+        };
+    }
+
+    private void GoBack() => Navigation.NavigateTo("/gateway");
+
+    public class SensorHealthScore
+    {
+        public string DeviceId { get; set; } = string.Empty;
+        public string MacAddress { get; set; } = string.Empty;
+        public int HealthScore { get; set; }
+        public int StreakCount { get; set; }
+    }
+}

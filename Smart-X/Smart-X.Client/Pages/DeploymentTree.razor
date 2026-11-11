@@ -1,0 +1,196 @@
+﻿@page "/deployment-tree"
+@using System.Net.Http.Json
+
+<PageTitle>Smart-X | Deployment Tree</PageTitle>
+
+<div class="page-container">
+    <div class="page-header">
+        <div>
+            <span class="hero-eyebrow">DATA HANDLING</span>
+            <h2>Recursive Deployment Validation</h2>
+            <p class="page-subtitle">
+                Before a node is accepted, a recursive walk confirms it sits inside a valid parent chain — from leaf up to facility root.
+            </p>
+        </div>
+    </div>
+
+    <div class="tree-grid">
+        <div class="tree-card">
+            <div class="card-header">
+                <span class="code-title">Deployment tree · Facility A</span>
+            </div>
+
+            <div class="tree-body">
+                <div class="tree-node" @onclick="ToggleFacility">
+                    <span class="tree-toggle">@(IsFacilityExpanded ? "▼" : "▶")</span>
+                    <span class="tree-icon">🏢</span>
+                    <span class="tree-label">Facility A</span>
+                    <span class="tree-meta">root</span>
+                    <span class="tree-check">✓</span>
+                </div>
+
+                @if (IsFacilityExpanded)
+                {
+                    <div class="tree-node depth-1" @onclick="ToggleZone">
+                        <span class="tree-toggle">@(IsZoneExpanded ? "▼" : "▶")</span>
+                        <span class="tree-icon">🏗️</span>
+                        <span class="tree-label">Zone 1</span>
+                        <span class="tree-meta">depth 1</span>
+                        <span class="tree-check">✓</span>
+                    </div>
+
+                    @if (IsZoneExpanded)
+                    {
+                        <div class="tree-node depth-2" @onclick="ToggleSubZone">
+                            <span class="tree-toggle">@(IsSubZoneExpanded ? "▼" : "▶")</span>
+                            <span class="tree-icon">📦</span>
+                            <span class="tree-label">Sub-Zone B</span>
+                            <span class="tree-meta">depth 2</span>
+                            <span class="tree-check">✓</span>
+                        </div>
+
+                        @if (IsSubZoneExpanded)
+                        {
+                            <div class="tree-node depth-3">
+                                <span class="tree-icon">📡</span>
+                                <span class="tree-label">Node · 00:1B:44:11:3A:B7</span>
+                                <span class="tree-meta">leaf</span>
+                                <span class="tree-check amber">●</span>
+                            </div>
+                        }
+                    }
+                }
+            </div>
+
+            <div class="tree-actions">
+                <button class="btn btn-primary" @onclick="RunValidator" disabled="@IsRunning">
+                    @(IsRunning ? "Running…" : "▶ Run validator")
+                </button>
+                <button class="btn btn-secondary" @onclick="RunInvalidTest" disabled="@IsRunning">
+                    Run invalid path
+                </button>
+            </div>
+        </div>
+
+        <div class="trace-card">
+            <div class="card-header">
+                <span class="code-title">ValidateNode() — recursive trace</span>
+            </div>
+
+            <div class="trace-body">
+                @if (TraceLines.Count == 0)
+                {
+                    <p class="trace-empty">Press "Run validator" to trace the recursion.</p>
+                }
+                else
+                {
+                    @foreach (var line in TraceLines)
+                    {
+                        <div class="trace-line @line.Level" style="padding-left: @(line.Depth * 20)px">
+                            <span class="trace-arrow">@line.Arrow</span>
+                            <span class="trace-text">@line.Text</span>
+                        </div>
+                    }
+                }
+            </div>
+
+            @if (TraceResult is not null)
+            {
+                <div class="trace-result @(TraceResult.IsValid ? "valid" : "invalid")">
+                    @(TraceResult.IsValid ? "✓ VALID — node safely configured" : "✗ INVALID — " + TraceResult.Error)
+                </div>
+            }
+
+            <pre class="code-block trace-code">
+bool Validate(Node n) =&gt;
+    n.Parent == null ?           // base case
+        n.IsRoot :
+        n.IsValidChild &amp;&amp;
+        Validate(n.Parent);      // recurse up</pre>
+        </div>
+    </div>
+</div>
+
+@code {
+    [Inject] private HttpClient Http { get; set; } = default!;
+
+    private bool IsFacilityExpanded { get; set; } = true;
+    private bool IsZoneExpanded { get; set; } = true;
+    private bool IsSubZoneExpanded { get; set; } = true;
+
+    private List<TraceLine> TraceLines { get; set; } = new();
+    private ValidationResult? TraceResult { get; set; }
+    private bool IsRunning { get; set; }
+
+    private void ToggleFacility() => IsFacilityExpanded = !IsFacilityExpanded;
+    private void ToggleZone() => IsZoneExpanded = !IsZoneExpanded;
+    private void ToggleSubZone() => IsSubZoneExpanded = !IsSubZoneExpanded;
+
+    private async Task RunValidator()
+    {
+        await ValidatePath("Facility A", "Zone 1", "Sub-Zone B", "Node 42");
+    }
+
+    private async Task RunInvalidTest()
+    {
+        await ValidatePath("Facility Z", "Zone 1", "Sub-Zone B", "Node 42");
+    }
+
+    private async Task ValidatePath(string facility, string zone, string subzone, string node)
+    {
+        IsRunning = true;
+        TraceLines.Clear();
+        TraceResult = null;
+
+        try
+        {
+            var url = $"api/v1/validate/{Uri.EscapeDataString(facility)}/{Uri.EscapeDataString(zone)}/{Uri.EscapeDataString(subzone)}/{Uri.EscapeDataString(node)}";
+            var response = await Http.GetFromJsonAsync<ValidationResult>(url);
+
+            if (response is null)
+            {
+                TraceLines.Add(new TraceLine { Depth = 0, Arrow = "✗", Text = "No response from API" });
+                return;
+            }
+
+            TraceLines.Add(new TraceLine { Depth = 0, Arrow = "→", Text = $"Validate({node}) depth 3" });
+            TraceLines.Add(new TraceLine { Depth = 1, Arrow = "→", Text = $"Validate({subzone}) depth 2" });
+            TraceLines.Add(new TraceLine { Depth = 2, Arrow = "→", Text = $"Validate({zone}) depth 1" });
+            TraceLines.Add(new TraceLine { Depth = 3, Arrow = "→", Text = $"Validate({facility}) depth 0" });
+
+            if (response.IsValid)
+            {
+                TraceLines.Add(new TraceLine { Depth = 4, Arrow = "✓", Text = "base case: Parent == null && IsRoot", Level = "ok" });
+            }
+            else
+            {
+                TraceLines.Add(new TraceLine { Depth = 4, Arrow = "✗", Text = response.Error ?? "validation failed", Level = "err" });
+            }
+
+            TraceResult = response;
+        }
+        catch (Exception ex)
+        {
+            TraceLines.Add(new TraceLine { Depth = 0, Arrow = "✗", Text = ex.Message, Level = "err" });
+        }
+        finally
+        {
+            IsRunning = false;
+        }
+    }
+
+    public class TraceLine
+    {
+        public int Depth { get; set; }
+        public string Arrow { get; set; } = "";
+        public string Text { get; set; } = "";
+        public string Level { get; set; } = "";
+    }
+
+    public class ValidationResult
+    {
+        public bool IsValid { get; set; }
+        public string? Error { get; set; }
+        public string? Path { get; set; }
+    }
+}

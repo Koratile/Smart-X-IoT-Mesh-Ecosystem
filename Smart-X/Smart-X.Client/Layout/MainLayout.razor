@@ -1,0 +1,70 @@
+﻿@inherits LayoutComponentBase
+@inject NavigationManager Navigation
+@inject IJSRuntime JS
+
+<div class="page">
+    <div class="sidebar">
+        <NavMenu />
+    </div>
+
+    <main>
+        <div class="top-bar">
+            <div class="top-bar-left">
+                <span class="breadcrumb-root">CONTROL PLANE</span>
+                <span class="breadcrumb-sep">/</span>
+                <span class="breadcrumb-active">@GetPageName()</span>
+            </div>
+            <div class="top-bar-right">
+                <div class="api-status">
+                    <span class="status-dot"></span>
+                    <span>API · CONNECTED</span>
+                </div>
+                <button class="signout-btn" @onclick="SignOut">Sign out</button>
+            </div>
+        </div>
+
+        <article class="content">
+            @Body
+        </article>
+    </main>
+</div>
+
+<div id="blazor-error-ui">
+    An unhandled error has occurred.
+    <a href="" class="reload">Reload</a>
+    <a class="dismiss">🗙</a>
+</div>
+
+@code {
+    private string GetPageName()
+    {
+        var path = Navigation.Uri.Replace(Navigation.BaseUri, "").Trim('/');
+        if (string.IsNullOrEmpty(path)) return "GATEWAY ACCESS";
+
+        return path switch
+        {
+            "gateway" => "OVERVIEW",
+            "ingestion" => "REGISTER SENSOR",
+            "dashboard" => "LIVE DASHBOARD",
+            "telemetry-stream" => "TELEMETRY STREAM",
+            "signal-radar" => "SIGNAL RADAR",
+            "deployment-tree" => "DEPLOYMENT TREE",
+            "attachments" => "FILE ATTACHMENTS",
+            "command-stream" => "COMMAND STREAM",
+            "predictive-insights" => "PREDICTIVE INSIGHTS",
+            "data-structures" => "DATA STRUCTURES",
+            "bulk-import" => "BULK IMPORT",
+            _ => path.ToUpperInvariant()
+        };
+    }
+
+    private async Task SignOut()
+    {
+        try
+        {
+            await JS.InvokeVoidAsync("smartXAuth.signOut");
+        }
+        catch { }
+        Navigation.NavigateTo("/", forceLoad: true);
+    }
+}

@@ -1,0 +1,47 @@
+# ─────────────────────────────────────────────────────────────
+# Stage 1: Build
+# ─────────────────────────────────────────────────────────────
+FROM mcr.microsoft.com/dotnet/sdk:10.0 AS build
+WORKDIR / src
+
+# Copy csproj files first for better layer caching
+COPY Smart-X.API/Smart-x.csproj Smart-X.API/
+COPY Smart-X.Shared/Smart-X.Shared.csproj Smart-X.Shared/
+
+# Restore dependencies
+RUN dotnet restore Smart-X.API/Smart-X.API.csproj
+
+#Copy everything else
+COPY . .
+
+# Build in Release mode
+WORKDIR /src/Smart-X.API
+RUN dotnet build Smart-X.API.csproj -c Release -o /app/build
+
+# ─────────────────────────────────────────────────────────────
+# Stage 2: Publish
+# ─────────────────────────────────────────────────────────────
+FROM build AS publish
+RUN dotnet publish Smart-X.API.csproj -c Release -o /app/publish /p:UseAppHost=false
+
+# ─────────────────────────────────────────────────────────────
+# Stage 3: Runtime
+# ─────────────────────────────────────────────────────────────
+FROM mrc.microsoft.com/dotnet/aspnet:10.0 AS runtime
+WORKDIR /app
+
+# Expose HTTP and HTTPS ports
+EXPOSE 8080
+EXPOSE 8081
+
+# Copy published output
+COPY --from=publish /app/publish .
+
+# Create uploads directory for file attachments
+RUN mkdir -p /app/uploads
+
+# Set environment
+ENV APSNETCORE_ENVIRONMENT=Development
+ENV APSNETCORE_URLS=http://+:8080
+
+ENTRYPOINT ["dotnet", "Smart-X.API.dll"]

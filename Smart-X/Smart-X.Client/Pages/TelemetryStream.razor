@@ -1,0 +1,112 @@
+﻿@page "/telemetry-stream"
+@using SmartX.Shared.Models
+@using System.Net.Http.Json
+
+<PageTitle>Smart-X | Telemetry Stream</PageTitle>
+
+<div class="page-container">
+    <div class="page-header">
+        <div>
+            <span class="hero-eyebrow">ADVANCED OOP IN ACTION</span>
+            <h2>Typed Telemetry Stream</h2>
+            <p class="page-subtitle">
+                Every payload flows through <code>TelemetryPacket&lt;T&gt;</code> — one wrapper, three value types, zero boxing.
+            </p>
+        </div>
+    </div>
+
+    <!-- Three live example chips -->
+    <div class="stream-chips">
+        <div class="stream-chip">
+            <span class="badge badge-blue">float</span>
+            <span class="chip-text">Environmental · 23.6 °C</span>
+        </div>
+        <div class="stream-chip">
+            <span class="badge badge-teal">int</span>
+            <span class="chip-text">Power · 1400 W</span>
+        </div>
+        <div class="stream-chip">
+            <span class="badge badge-amber">bool</span>
+            <span class="chip-text">Actuator · true</span>
+        </div>
+    </div>
+
+    <!-- Two-column code + demo -->
+    <div class="stream-grid">
+        <!-- LEFT: Generic class -->
+        <div class="code-card">
+            <div class="code-card-header">
+                <span class="code-title">TelemetryPacket.cs — generic wrapper</span>
+            </div>
+            <pre class="code-block">
+// One struct, any payload type — no object boxing.
+public class TelemetryPacket&lt;T&gt;
+{
+    public string DeviceId { get; set; }
+    public T      Value    { get; set; }   // float | int | bool
+    public DateTime Timestamp { get; set; }
+    public bool   IsAnomaly { get; set; }
+    public AnomalySeverity Severity { get; set; }
+}</pre>
+        </div>
+
+        <!-- RIGHT: Operator overloading demo -->
+        <div class="code-card">
+            <div class="code-card-header">
+                <span class="code-title">Operator overload — meter aggregation</span>
+            </div>
+            <pre class="code-block">
+// Meter3 = Meter1 + Meter2
+public static SensorReading operator +(
+    SensorReading a,
+    SensorReading b)
+    =&gt; new SensorReading
+    {
+        Value = a.Value + b.Value,
+        Unit  = a.Unit
+    };</pre>
+
+            <!-- Visual aggregate demo -->
+            <div class="meter-demo">
+                <div class="meter-box">
+                    <div class="meter-value">1400 W</div>
+                    <div class="meter-label">METER 1 · RACK</div>
+                </div>
+                <div class="meter-op">+</div>
+                <div class="meter-box">
+                    <div class="meter-value">600 W</div>
+                    <div class="meter-label">METER 2 · HVAC</div>
+                </div>
+                <div class="meter-op">=</div>
+                <div class="meter-box meter-total">
+                    <div class="meter-value">2000 W</div>
+                    <div class="meter-label">AGGREGATE LOAD</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Arrays → List -->
+    <div class="code-card full-width">
+        <div class="code-card-header">
+            <span class="code-title">Arrays → Collections — raw batches promoted to List&lt;T&gt;</span>
+        </div>
+        <pre class="code-block">
+// Jagged array holds raw hourly batches, then flushed into an optimised List&lt;T&gt;
+double[][] rawBatches = new double[24][];      // 24 hours, variable readings/hour
+rawBatches[0] = new double[] { 22.1, 22.4, 23.0 };
+rawBatches[1] = new double[] { 23.2, 23.1 };
+
+// Flattened into a typed list — no re-copy on read, contiguous iteration
+var stream = rawBatches
+    .SelectMany(batch =&gt; batch)
+    .Select(v =&gt; new TelemetryPacket&lt;double&gt;
+    {
+        Value = v,
+        SensorType = SensorCategory.Environmental
+    })
+    .ToList();
+
+// → 1442 packets buffered in an O(1)-append List&lt;T&gt;</pre>
+    </div>
+</div>

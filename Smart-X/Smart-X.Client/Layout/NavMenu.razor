@@ -1,0 +1,113 @@
+﻿@* ═══════════════════════════════════════════════════════════════
+   SIDEBAR NAVIGATION
+   Grouped into four sections: MONITOR, INGEST · PART 1,
+   PROCESS · PART 2, and FUTURE (locked until Part 3).
+   ═══════════════════════════════════════════════════════════════ *@
+
+<div class="nav-brand">
+    <div class="brand-mark">
+        @* Logo image replaces the Unicode brand icon *@
+        <img src="logo.png" alt="Smart-X logo" />
+    </div>
+    <div class="brand-text">
+        <span class="brand-name">SMART-X</span>
+        <span class="brand-sub">IoT GATEWAY</span>
+    </div>
+</div>
+
+<div class="nav-scroll">
+
+    @* ── MONITOR ── *@
+    <div class="nav-section">
+        <div class="nav-label">MONITOR</div>
+
+        <NavLink class="nav-link" href="gateway" Match="NavLinkMatch.All">
+            <span class="nav-icon">◫</span>
+            <span>Overview</span>
+        </NavLink>
+
+        <NavLink class="nav-link" href="telemetry-stream">
+            <span class="nav-icon">◈</span>
+            <span>Telemetry Stream</span>
+            <span class="nav-badge-live">LIVE</span>
+        </NavLink>
+
+        <NavLink class="nav-link" href="signal-radar">
+            <span class="nav-icon">◉</span>
+            <span>Signal Radar</span>
+            <span class="nav-badge-live">LIVE</span>
+        </NavLink>
+
+        <NavLink class="nav-link" href="data-structures">
+            <span class="nav-icon">🗄</span>
+            <span>Data Structures</span>
+            <span class="nav-badge-ai">LIVE</span>
+        </NavLink>
+    </div>
+
+    @* ── INGEST · PART 1 ── *@
+    <div class="nav-section">
+        <div class="nav-label">INGEST · PART 1</div>
+
+        <NavLink class="nav-link" href="ingestion">
+            <span class="nav-icon">＋</span>
+            <span>Register Sensor</span>
+        </NavLink>
+
+        <NavLink class="nav-link" href="bulk-import">
+            <span class="nav-icon">📥</span>
+            <span>Bulk Import</span>
+        </NavLink>
+
+        <NavLink class="nav-link" href="deployment-tree">
+            <span class="nav-icon">◇</span>
+            <span>Deployment Tree</span>
+        </NavLink>
+
+        <NavLink class="nav-link" href="attachments">
+            <span class="nav-icon">📎</span>
+            <span>File Attachments</span>
+        </NavLink>
+    </div>
+
+    @* ── PROCESS · PART 2 ── *@
+    <div class="nav-section">
+        <div class="nav-label">PROCESS · PART 2</div>
+
+        <NavLink class="nav-link" href="command-stream">
+            <span class="nav-icon">⚡</span>
+            <span>Command Stream</span>
+            <span class="nav-badge-live">LIVE</span>
+        </NavLink>
+
+        <NavLink class="nav-link" href="predictive-insights">
+            <span class="nav-icon">💡</span>
+            <span>Predictive Insights</span>
+            <span class="nav-badge-ai">AI</span>
+        </NavLink>
+
+        <NavLink class="nav-link" href="dashboard">
+            <span class="nav-icon">▤</span>
+            <span>Live Dashboard</span>
+        </NavLink>
+    </div>
+
+    @* ── FUTURE (locked) ── *@
+    <div class="nav-section">
+        <div class="nav-label">FUTURE</div>
+
+        <div class="nav-link disabled">
+            <span class="nav-icon">◯</span>
+            <span>Mesh Routing</span>
+            <span class="nav-badge-locked">FINAL</span>
+        </div>
+    </div>
+</div>
+
+@* ── Footer with API status ── *@
+<div class="nav-footer">
+    <div class="footer-status">
+        <span class="footer-dot"></span>
+        <span>.NET 10 · :5000</span>
+    </div>
+</div>

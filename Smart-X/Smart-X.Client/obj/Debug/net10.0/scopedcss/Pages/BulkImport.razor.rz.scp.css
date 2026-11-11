@@ -1,0 +1,205 @@
+/* CSS for BulkImport component */
+.bi-grid[b-swiek6akqf] {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 24px;
+}
+
+.bi-card[b-swiek6akqf] {
+    background: var(--bg-card);
+    border: 1.5px solid var(--border);
+    border-radius: 16px;
+    padding: 28px;
+}
+
+    .bi-card h3[b-swiek6akqf] {
+        margin: 0 0 16px;
+        font-size: 1.05rem;
+        color: var(--text-primary);
+    }
+
+.format-hint[b-swiek6akqf] {
+    background: var(--bg-subtle);
+    border-radius: 10px;
+    padding: 14px;
+    margin-bottom: 20px;
+}
+
+.fh-title[b-swiek6akqf] {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.fh-code[b-swiek6akqf] {
+    background: #0f172a;
+    color: #e2e8f0;
+    padding: 12px 14px;
+    border-radius: 8px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem;
+    line-height: 1.6;
+    overflow-x: auto;
+    margin: 0;
+}
+
+.upload-zone[b-swiek6akqf] {
+    border: 2px dashed var(--border-strong);
+    border-radius: 12px;
+    padding: 24px;
+    text-align: center;
+    background: var(--bg-subtle);
+    transition: all 0.15s ease;
+    cursor: pointer;
+    margin-bottom: 16px;
+}
+
+    .upload-zone:hover[b-swiek6akqf] {
+        border-color: var(--primary);
+        background: var(--primary-soft);
+    }
+
+.pending-file[b-swiek6akqf] {
+    margin-top: 12px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.78rem;
+    color: var(--primary);
+    font-weight: 600;
+}
+
+.import-btn[b-swiek6akqf] {
+    width: 100%;
+    padding: 13px;
+}
+
+.result-stats[b-swiek6akqf] {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.rs-item[b-swiek6akqf] {
+    background: var(--bg-subtle);
+    border-radius: 10px;
+    padding: 14px;
+    text-align: center;
+}
+
+    .rs-item.rs-success[b-swiek6akqf] {
+        background: var(--success-soft);
+    }
+
+    .rs-item.rs-warn[b-swiek6akqf] {
+        background: var(--warning-soft);
+    }
+
+.rs-value[b-swiek6akqf] {
+    display: block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+.rs-label[b-swiek6akqf] {
+    display: block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.62rem;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    margin-top: 4px;
+    font-weight: 600;
+}
+
+.result-subtitle[b-swiek6akqf] {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--text-secondary);
+    margin: 20px 0 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-family: 'JetBrains Mono', monospace;
+}
+
+.device-list[b-swiek6akqf] {
+    max-height: 240px;
+    overflow-y: auto;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+}
+
+.device-row[b-swiek6akqf] {
+    display: grid;
+    grid-template-columns: 100px 130px 1fr 100px;
+    gap: 12px;
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--border);
+    font-size: 0.78rem;
+}
+
+    .device-row:last-child[b-swiek6akqf] {
+        border-bottom: none;
+    }
+
+.dr-id[b-swiek6akqf] {
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+.dr-mac[b-swiek6akqf] {
+    font-family: 'JetBrains Mono', monospace;
+    color: var(--text-muted);
+    font-size: 0.72rem;
+}
+
+.dr-loc[b-swiek6akqf] {
+    color: var(--text-secondary);
+}
+
+.dr-cat[b-swiek6akqf] {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.65rem;
+    font-weight: 700;
+    color: var(--primary);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+}
+
+.error-list[b-swiek6akqf] {
+    max-height: 180px;
+    overflow-y: auto;
+}
+
+.error-row[b-swiek6akqf] {
+    padding: 8px 12px;
+    background: var(--danger-soft);
+    border-left: 3px solid var(--danger);
+    border-radius: 6px;
+    font-size: 0.78rem;
+    color: #991b1b;
+    margin-bottom: 6px;
+}
+
+.view-btn[b-swiek6akqf] {
+    width: 100%;
+    margin-top: 20px;
+}
+
+.empty-hint[b-swiek6akqf] {
+    color: var(--text-muted);
+    font-style: italic;
+    font-size: 0.85rem;
+}
+
+@media (max-width: 900px) {
+    .bi-grid[b-swiek6akqf] {
+        grid-template-columns: 1fr;
+    }
+}

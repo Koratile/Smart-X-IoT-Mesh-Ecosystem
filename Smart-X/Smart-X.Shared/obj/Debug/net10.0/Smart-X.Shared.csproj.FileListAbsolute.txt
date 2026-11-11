@@ -1,0 +1,12 @@
+C:\Users\emeris\Documents\GitHub\prog7312-2026-prog7312-part-2-machogakhumo\Smart-X\Smart-X.Shared\bin\Debug\net10.0\Smart-X.Shared.deps.json
+C:\Users\emeris\Documents\GitHub\prog7312-2026-prog7312-part-2-machogakhumo\Smart-X\Smart-X.Shared\bin\Debug\net10.0\Smart-X.Shared.dll
+C:\Users\emeris\Documents\GitHub\prog7312-2026-prog7312-part-2-machogakhumo\Smart-X\Smart-X.Shared\bin\Debug\net10.0\Smart-X.Shared.pdb
+C:\Users\emeris\Documents\GitHub\prog7312-2026-prog7312-part-2-machogakhumo\Smart-X\Smart-X.Shared\obj\Debug\net10.0\Smart-X.Shared.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\emeris\Documents\GitHub\prog7312-2026-prog7312-part-2-machogakhumo\Smart-X\Smart-X.Shared\obj\Debug\net10.0\Smart-X.Shared.AssemblyInfoInputs.cache
+C:\Users\emeris\Documents\GitHub\prog7312-2026-prog7312-part-2-machogakhumo\Smart-X\Smart-X.Shared\obj\Debug\net10.0\Smart-X.Shared.AssemblyInfo.cs
+C:\Users\emeris\Documents\GitHub\prog7312-2026-prog7312-part-2-machogakhumo\Smart-X\Smart-X.Shared\obj\Debug\net10.0\Smart-X.Shared.csproj.CoreCompileInputs.cache
+C:\Users\emeris\Documents\GitHub\prog7312-2026-prog7312-part-2-machogakhumo\Smart-X\Smart-X.Shared\obj\Debug\net10.0\Smart-X.Shared.sourcelink.json
+C:\Users\emeris\Documents\GitHub\prog7312-2026-prog7312-part-2-machogakhumo\Smart-X\Smart-X.Shared\obj\Debug\net10.0\Smart-X.Shared.dll
+C:\Users\emeris\Documents\GitHub\prog7312-2026-prog7312-part-2-machogakhumo\Smart-X\Smart-X.Shared\obj\Debug\net10.0\refint\Smart-X.Shared.dll
+C:\Users\emeris\Documents\GitHub\prog7312-2026-prog7312-part-2-machogakhumo\Smart-X\Smart-X.Shared\obj\Debug\net10.0\Smart-X.Shared.pdb
+C:\Users\emeris\Documents\GitHub\prog7312-2026-prog7312-part-2-machogakhumo\Smart-X\Smart-X.Shared\obj\Debug\net10.0\ref\Smart-X.Shared.dll

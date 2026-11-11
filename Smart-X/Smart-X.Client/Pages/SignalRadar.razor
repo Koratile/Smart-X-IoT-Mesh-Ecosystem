@@ -1,0 +1,189 @@
+﻿@page "/signal-radar"
+@using SmartX.Shared.Models
+@using SmartX.Shared.DTOs
+@inject HttpClient Http
+
+<PageTitle>Smart-X | Signal Radar</PageTitle>
+
+<div class="page-container">
+    <div class="page-header">
+        <div>
+            <span class="hero-eyebrow">DYNAMIC ENGAGEMENT · SIGNATURE FEATURE</span>
+            <h2>Signal Radar — live anomaly sweep</h2>
+            <p class="page-subtitle">
+                Not a progress bar. A radar sweep positions every node by deployment zone; blips pulse amber/red the instant a packet breaches its threshold.
+            </p>
+        </div>
+    </div>
+
+    <div class="radar-grid">
+        <!-- LEFT: radar canvas -->
+        <div class="radar-card">
+            <svg class="radar-svg" viewBox="0 0 400 400">
+                <defs>
+                    <linearGradient id="sweepGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                        <stop offset="0%" stop-color="#14b8a6" stop-opacity="0.6" />
+                        <stop offset="100%" stop-color="#14b8a6" stop-opacity="0" />
+                    </linearGradient>
+                </defs>
+
+                <!-- Grid rings -->
+                <circle cx="200" cy="200" r="160" class="radar-ring" />
+                <circle cx="200" cy="200" r="120" class="radar-ring" />
+                <circle cx="200" cy="200" r="80" class="radar-ring" />
+                <circle cx="200" cy="200" r="40" class="radar-ring" />
+
+                <!-- Cross axes -->
+                <line x1="40" y1="200" x2="360" y2="200" class="radar-axis" />
+                <line x1="200" y1="40" x2="200" y2="360" class="radar-axis" />
+
+                <!-- Sweep wedge — rotates around (200, 200) via SMIL -->
+                <g>
+                    <path class="radar-sweep"
+                          d="M 200 200 L 360 200 A 160 160 0 0 0 200 40 Z">
+                        <animateTransform attributeName="transform"
+                                          attributeType="XML"
+                                          type="rotate"
+                                          from="0 200 200"
+                                          to="360 200 200"
+                                          dur="6s"
+                                          repeatCount="indefinite" />
+                    </path>
+                </g>
+
+                <!-- Blips -->
+                @foreach (var blip in Blips)
+                {
+                    <circle cx="@blip.X" cy="@blip.Y" r="@blip.Size"
+                            fill="@blip.Colour"
+                            class="radar-blip @blip.PulseClass" />
+                }
+
+                <!-- Centre label -->
+                <text x="200" y="200" class="radar-centre-label">GATEWAY</text>
+            </svg>
+        </div>
+
+        <!-- RIGHT: event log -->
+        <div class="event-log-card">
+            <div class="card-header">
+                <span class="code-title">Live event feed</span>
+            </div>
+            <div class="event-list">
+                @if (Events.Count == 0)
+                {
+                    <p class="event-empty">Waiting for telemetry…</p>
+                }
+                else
+                {
+                    @foreach (var ev in Events)
+                    {
+                        <div class="event-row @ev.Level">
+                            <div class="event-time">@ev.Time.ToString("HH:mm:ss")</div>
+                            <div class="event-body">
+                                <div class="event-severity">@ev.SeverityLabel</div>
+                                <div class="event-text">@ev.Text</div>
+                            </div>
+                        </div>
+                    }
+                }
+            </div>
+
+            <div class="radar-callout">
+                <strong>Why this beats a progress bar:</strong> engineers
+                scan for <em>where</em> and <em>how severe</em> at a glance
+                — spatial position + pulse rate encode two dimensions a bar can't.
+            </div>
+        </div>
+    </div>
+</div>
+
+@code {
+    private List<Blip> Blips { get; set; } = new();
+    private List<EventItem> Events { get; set; } = new();
+    private Timer? _timer;
+
+    protected override async Task OnInitializedAsync()
+    {
+        await LoadRadar();
+        _timer = new Timer(async _ => await InvokeAsync(async () =>
+        {
+            await LoadRadar();
+            StateHasChanged();
+        }), null, TimeSpan.FromSeconds(5), TimeSpan.FromSeconds(5));
+    }
+
+    private async Task LoadRadar()
+    {
+        try
+        {
+            // ── FIXED: AlertRecord instead of TelemetryPacket<object> ──
+            var packets = await Http.GetFromJsonAsync<List<AlertRecord>>("api/v1/telemetry/alerts");
+            if (packets == null) return;
+
+            Blips.Clear();
+            var latest = packets.OrderByDescending(p => p.Timestamp).Take(8).ToList();
+
+            for (int i = 0; i < latest.Count; i++)
+            {
+                var p = latest[i];
+                var angle = (2 * Math.PI * i) / Math.Max(latest.Count, 1);
+                var severity = p.Severity;
+
+                var radius = severity switch
+                {
+                    AnomalySeverity.Critical => 130,
+                    AnomalySeverity.Medium => 100,
+                    AnomalySeverity.Low => 70,
+                    _ => 50
+                };
+
+                Blips.Add(new Blip
+                {
+                    X = 200 + radius * Math.Cos(angle),
+                    Y = 200 + radius * Math.Sin(angle),
+                    Size = severity == AnomalySeverity.Critical ? 8 : 6,
+                    Colour = severity switch
+                    {
+                        AnomalySeverity.Critical => "#ef4444",
+                        AnomalySeverity.Medium => "#f59e0b",
+                        AnomalySeverity.Low => "#f59e0b",
+                        _ => "#14b8a6"
+                    },
+                    PulseClass = severity == AnomalySeverity.Critical ? "pulse-critical" : ""
+                });
+            }
+
+            Events = latest.Select(p => new EventItem
+            {
+                Time = p.Timestamp.ToLocalTime(),
+                Level = p.Severity == AnomalySeverity.Critical ? "critical"
+                      : p.Severity == AnomalySeverity.Low ? "warning"
+                      : "nominal",
+                SeverityLabel = p.Severity.ToString().ToUpperInvariant(),
+                // ── FIXED: p.Value replaced with IsBoolean check ──
+                Text = p.IsBoolean
+                    ? $"{p.DeviceId} · {p.Location} · state: {p.BoolValue}"
+                    : $"{p.DeviceId} · {p.Location} · value {p.NumericValue:F1}"
+            }).ToList();
+        }
+        catch { }
+    }
+
+    public class Blip
+    {
+        public double X { get; set; }
+        public double Y { get; set; }
+        public int Size { get; set; }
+        public string Colour { get; set; } = "#14b8a6";
+        public string PulseClass { get; set; } = "";
+    }
+
+    public class EventItem
+    {
+        public DateTime Time { get; set; }
+        public string Level { get; set; } = "nominal";
+        public string SeverityLabel { get; set; } = "";
+        public string Text { get; set; } = "";
+    }
+}

@@ -1,0 +1,177 @@
+/* CSS for SignalRadar component */
+.radar-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.radar-card,
+.event-log-card {
+    background: var(--bg-card);
+    border: 1.5px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+}
+
+.radar-svg {
+    width: 100%;
+    height: auto;
+    display: block;
+    background: #0f172a;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+.radar-ring {
+    fill: none;
+    stroke: #1e293b;
+    stroke-width: 1;
+}
+
+.radar-axis {
+    stroke: #1e293b;
+    stroke-width: 1;
+}
+
+/* No CSS transform here — SMIL handles rotation */
+.radar-sweep {
+    fill: url(#sweepGrad);
+}
+
+.radar-blip {
+    filter: drop-shadow(0 0 4px currentColor);
+}
+
+.pulse-critical {
+    animation: radar-pulse 1s infinite;
+}
+
+@keyframes radar-pulse {
+    0%, 100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.4;
+    }
+}
+
+.radar-centre-label {
+    fill: #64748b;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    text-anchor: middle;
+    letter-spacing: 0.15em;
+}
+
+.card-header {
+    padding: 14px 20px;
+    border-bottom: 1px solid var(--border);
+    background: var(--bg-subtle);
+}
+
+.code-title {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+}
+
+.event-list {
+    padding: 16px 20px;
+    max-height: 380px;
+    overflow-y: auto;
+}
+
+.event-empty {
+    color: var(--text-muted);
+    font-style: italic;
+    margin: 0;
+}
+
+.event-row {
+    display: flex;
+    gap: 16px;
+    padding: 12px 14px;
+    border-radius: 10px;
+    background: var(--bg-subtle);
+    border-left: 3px solid var(--text-muted);
+    margin-bottom: 8px;
+    font-size: 0.82rem;
+}
+
+    .event-row.critical {
+        border-left-color: var(--danger);
+        background: var(--danger-soft);
+    }
+
+    .event-row.warning {
+        border-left-color: var(--warning);
+        background: var(--warning-soft);
+    }
+
+    .event-row.nominal {
+        border-left-color: var(--success);
+        background: var(--success-soft);
+    }
+
+.event-time {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--text-muted);
+    min-width: 70px;
+}
+
+.event-severity {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.6rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+}
+
+.event-row.critical .event-severity {
+    color: #991b1b;
+}
+
+.event-row.warning .event-severity {
+    color: #b45309;
+}
+
+.event-row.nominal .event-severity {
+    color: #047857;
+}
+
+.event-text {
+    color: var(--text-primary);
+    font-size: 0.82rem;
+}
+
+.radar-callout {
+    margin: 0 20px 20px;
+    padding: 16px;
+    background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+    border: 1px solid #fcd34d;
+    border-radius: 12px;
+    color: #78350f;
+    font-size: 0.82rem;
+    line-height: 1.6;
+}
+
+    .radar-callout strong {
+        color: #92400e;
+    }
+
+    .radar-callout em {
+        font-style: italic;
+        font-weight: 600;
+    }
+
+@media (max-width: 900px) {
+    .radar-grid {
+        grid-template-columns: 1fr;
+    }
+}

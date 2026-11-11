@@ -1,0 +1,43 @@
+# ─────────────────────────────────────────────────────────────
+# Stage 1: Build (compile Blazor WebAssembly)
+# ─────────────────────────────────────────────────────────────
+FROM mcr.microsoft.com/dotnet/sdk:10.0 AS build
+WORKDIR /src
+
+# Copy csproj files first for better layer caching
+COPY Smart-X.Client/Smart-X.Client.csproj Smart-X.Client/
+COPY Smart-X.Shared/Smart-X.Shared.csproj Smart-X.Shared/
+
+# Restore dependencies
+RUN dotnet restore Smart-X.Client/Smart-X.Client.csproj
+
+# Copy everything else
+COPY . .
+
+# Build in Release mode
+WORKDIR /src/Smart-X.Client
+RUN dotnet build Smart-X.Client.csproj -c Release -o /app/build
+
+# ─────────────────────────────────────────────────────────────
+# Stage 2: Publish
+# ─────────────────────────────────────────────────────────────
+FROM build AS publish
+RUN dotnet publish Smart-X.Client.csproj -c Release -o /app/publish
+
+# ─────────────────────────────────────────────────────────────
+# Stage 3: Serve with Nginx
+# ─────────────────────────────────────────────────────────────
+FROM nginx":alpine AS runtime
+
+# Remove default nginx static assets
+RUN rm -rf /usr/share/nginx/html/*
+
+# Copy published Blazor wwwroot
+COPY --from=publish /app/publish/wwwroot /usr/share/nginx/html
+
+# Copy custom nginx config for SPA routing
+COPY nginx,conf /etc/nginx/conf./default.conf
+
+EXPOSE 80
+
+CMD ["nginx", "-g", "daemon off;"]

@@ -1,0 +1,231 @@
+﻿@page "/predictive-insights"
+@implements IDisposable
+@using SmartX.Shared.Models
+@using SmartX.Shared.DTOs
+@using System.Net.Http.Json
+@inject HttpClient Http
+@inject NavigationManager Navigation
+
+<PageTitle>Smart-X | Predictive Insights</PageTitle>
+
+<div class="page-container">
+    <div class="page-header">
+        <div>
+            <span class="hero-eyebrow">AUTOMATED ACTION ENGINE · PART 2</span>
+            <h2>Predictive Insights</h2>
+            <p class="page-subtitle">
+                Suggested actions based on your search history, command patterns, and live sensor conditions.
+            </p>
+        </div>
+    </div>
+
+    <div class="pi-stats">
+        <div class="pi-stat">
+            <span class="pi-stat-value">@Suggestions.Count</span>
+            <span class="pi-stat-label">Suggestions</span>
+        </div>
+        <div class="pi-stat">
+            <span class="pi-stat-value">@HistoryEventCount</span>
+            <span class="pi-stat-label">Events Recorded</span>
+        </div>
+        <div class="pi-stat">
+            <span class="pi-stat-value">@TopSearches.Count</span>
+            <span class="pi-stat-label">Tracked Terms</span>
+        </div>
+    </div>
+
+    <div class="pi-grid">
+        <!-- Suggestions -->
+        <div class="pi-card">
+            <div class="pi-card-header">
+                <span class="pi-card-title">💡 Suggested Actions</span>
+                <button class="btn-small" @onclick="LoadSuggestions">↻ Refresh</button>
+            </div>
+            <div class="pi-card-body">
+                @if (Suggestions.Count == 0)
+                {
+                    <p class="pi-empty">
+                        No suggestions yet. Try searching for sensors and issuing commands on the Command Stream page.
+                    </p>
+                }
+                else
+                {
+                    @foreach (var s in Suggestions)
+                    {
+                        <div class="suggestion-card">
+                            <div class="sc-header">
+                                <span class="sc-kind">@s.Kind</span>
+                                <span class="sc-confidence">@((s.Confidence * 100).ToString("F0"))%</span>
+                            </div>
+                            <div class="sc-body">
+                                <div class="sc-device">@s.DeviceId</div>
+                                <div class="sc-command">@s.SuggestedCommand</div>
+                                <div class="sc-reason">@s.Reason</div>
+                            </div>
+                            <div class="sc-footer">
+                                <button class="btn-small btn-primary-small" @onclick="() => ApplySuggestion(s)">
+                                    Apply
+                                </button>
+                            </div>
+                        </div>
+                    }
+                }
+            </div>
+        </div>
+
+        <!-- Top Searches -->
+        <div class="pi-card">
+            <div class="pi-card-header">
+                <span class="pi-card-title">🔍 Top Searches & Commands</span>
+            </div>
+            <div class="pi-card-body">
+                @if (TopSearches.Count == 0)
+                {
+                    <p class="pi-empty">No search history yet.</p>
+                }
+                else
+                {
+                    @foreach (var (term, count) in TopSearches)
+                    {
+                        <div class="term-item">
+                            <span class="term-name">@term</span>
+                            <span class="term-count">@count×</span>
+                        </div>
+                    }
+                }
+            </div>
+        </div>
+
+        <!-- Live Conditions -->
+        <div class="pi-card pi-card-full">
+            <div class="pi-card-header">
+                <span class="pi-card-title">📊 Live Sensor Conditions Driving Suggestions</span>
+            </div>
+            <div class="pi-card-body">
+                @if (RecentAlerts.Count == 0)
+                {
+                    <p class="pi-empty">No active anomalies.</p>
+                }
+                else
+                {
+                    @foreach (var a in RecentAlerts.Take(8))
+                    {
+                        <div class="condition-item cond-@a.Severity.ToString().ToLower()">
+                            <span class="ci-sev">@a.Severity</span>
+                            <span class="ci-device">@a.DeviceId</span>
+                            <span class="ci-location">@a.Location</span>
+                            <span class="ci-value">
+                                @if (a.IsBoolean)
+                                {
+                                    <span>@a.BoolValue</span>
+                                }
+                                else
+                                {
+                                    <span>@a.NumericValue.ToString("F1")</span>
+                                }
+                            </span>
+                            <span class="ci-time">@a.Timestamp.ToLocalTime().ToString("HH:mm:ss")</span>
+                        </div>
+                    }
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
+@code {
+    private List<PredictiveSuggestion> Suggestions { get; set; } = new();
+    private List<(string Term, int Count)> TopSearches { get; set; } = new();
+    private List<AlertRecord> RecentAlerts { get; set; } = new();
+    private int HistoryEventCount { get; set; }
+
+    private Timer? _timer;
+
+    protected override async Task OnInitializedAsync()
+    {
+        await LoadAll();
+
+        _timer = new Timer(async _ => await InvokeAsync(async () =>
+        {
+            await LoadAll();
+            StateHasChanged();
+        }), null, TimeSpan.FromSeconds(5), TimeSpan.FromSeconds(5));
+    }
+
+    private async Task LoadAll()
+    {
+        await LoadSuggestions();
+        await LoadTopSearches();
+        await LoadRecentAlerts();
+        await LoadStats();
+    }
+
+    private async Task LoadSuggestions()
+    {
+        try
+        {
+            Suggestions = await Http.GetFromJsonAsync<List<PredictiveSuggestion>>("api/v1/predictions/suggestions") ?? new();
+        }
+        catch { }
+    }
+
+    private async Task LoadTopSearches()
+    {
+        try
+        {
+            var raw = await Http.GetFromJsonAsync<List<TopTerm>>("api/v1/predictions/top-searches") ?? new();
+            TopSearches = raw.Select(t => (t.Term, t.Count)).ToList();
+        }
+        catch { }
+    }
+
+    private async Task LoadRecentAlerts()
+    {
+        try
+        {
+            RecentAlerts = await Http.GetFromJsonAsync<List<AlertRecord>>("api/v1/telemetry/alerts") ?? new();
+        }
+        catch { }
+    }
+
+    private async Task LoadStats()
+    {
+        try
+        {
+            var stats = await Http.GetFromJsonAsync<PredictionStats>("api/v1/predictions/stats");
+            if (stats != null) HistoryEventCount = stats.EventCount;
+        }
+        catch { }
+    }
+
+    private void ApplySuggestion(PredictiveSuggestion s)
+    {
+        Navigation.NavigateTo($"/command-stream?suggested={s.DeviceId}&cmd={s.SuggestedCommand}");
+    }
+
+    public void Dispose()
+    {
+        _timer?.Dispose();
+        _timer = null;
+    }
+
+    public class TopTerm
+    {
+        public string Term { get; set; } = string.Empty;
+        public int Count { get; set; }
+    }
+
+    public class PredictionStats
+    {
+        public int EventCount { get; set; }
+    }
+
+    public class PredictiveSuggestion
+    {
+        public string Kind { get; set; } = "";
+        public string DeviceId { get; set; } = "";
+        public string SuggestedCommand { get; set; } = "";
+        public string Reason { get; set; } = "";
+        public double Confidence { get; set; }
+    }
+}

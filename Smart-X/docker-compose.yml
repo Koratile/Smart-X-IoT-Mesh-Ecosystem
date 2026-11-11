@@ -1,0 +1,44 @@
+version: '3.8'
+
+services:
+  # ─────────────────────────────────────────────
+  # Smart-X API (ASP.NET Core Minimal API)
+  # ─────────────────────────────────────────────
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile.api
+    container_name: smartx-api
+    ports:
+      - "5000:8080"
+      - "5001:8081"
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - ASPNETCORE_URLS=http://+:8080
+      - AllowedHosts=*
+    volumes:
+      # Persist uploads outside the container
+      - ./Smart-X.API/uploads:/app/uploads
+    networks:
+      -smartx-network
+    restart: unless-stopped
+
+  # ─────────────────────────────────────────────
+  # Smart-X Client (Blazor WebAssembly via Nginx)
+  # ─────────────────────────────────────────────
+  client:
+    build:
+      context: .
+      dockerfile: Dockerfile.client
+    container_name: smartx-client
+    ports:
+      - "5002:80"
+    depends on:
+      - api
+    networks:
+      - smartx-network
+    restart: unless-stopped
+
+networks:
+  smartx-network:
+    driver: bridge

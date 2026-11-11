@@ -1,0 +1,6 @@
+@Smart_X.API_HostAddress = http://localhost:5149
+
+GET {{Smart_X.API_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/Solution Items/">
+    <File Path="Dockerfile.api" />
+  </Folder>
+  <Project Path="Smart-X.API/Smart-X.API.csproj" />
+  <Project Path="Smart-X.Client/Smart-X.Client.csproj" />
+  <Project Path="Smart-X.Shared/Smart-X.Shared.csproj" />
+</Solution>

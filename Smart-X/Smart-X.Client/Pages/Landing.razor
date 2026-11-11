@@ -1,0 +1,220 @@
+﻿@page "/gateway"
+@using SmartX.Shared.Models
+@using SmartX.Shared.DTOs
+@inject HttpClient Http
+@inject NavigationManager Navigation
+
+<PageTitle>Smart-X | Gateway</PageTitle>
+
+<div class="landing-container">
+    <!-- HERO -->
+    <div class="header-section">
+        <span class="hero-eyebrow">IOT MESH ECOSYSTEM · CONTROL PLANE</span>
+        <h1 class="main-title">Smart-X IoT Gateway</h1>
+        <p class="subtitle">
+            Ingest floats, integers and booleans from thousands of edge nodes — validated, typed and streamed into one control surface.
+        </p>
+    </div>
+
+    <!-- STATS -->
+    <div class="stats-banner">
+        <div class="stat-item">
+            <span class="stat-value">@Stats.TotalSensors</span>
+            <span class="stat-label">Total Sensors</span>
+        </div>
+
+        <div class="stat-item">
+            <span class="stat-value">@Stats.ActiveSensors</span>
+            <span class="stat-label">Active Nodes</span>
+        </div>
+
+        <div class="stat-item">
+            <span class="stat-value @(Stats.ActiveAlerts > 0 ? "stat-alert" : "")">
+                @Stats.ActiveAlerts
+            </span>
+            <span class="stat-label">Active Alerts</span>
+        </div>
+
+        <div class="stat-item">
+            <span class="stat-value">
+                @Stats.AnomalyPercentage.ToString("F1")%
+            </span>
+            <span class="stat-label">Anomaly Rate</span>
+        </div>
+    </div>
+
+    <!-- PILLARS -->
+    <div class="pillars-section">
+        <h2 class="section-title">Three Architectural Pillars</h2>
+        <p class="section-subtitle">Part 1 delivers telemetry ingestion. Part 2 activates real-time processing. The mesh topology module is reserved for the final PoE.</p>
+
+        <div class="pillars-grid">
+            <!-- Pillar 1 — Active -->
+            <div class="pillar-card active" @onclick="NavigateToIngestion">
+                <div class="pillar-badge-live">PART 1 · LIVE</div>
+                <div class="pillar-icon">📡</div>
+                <h3>Sensor Data Ingestion & Telemetry</h3>
+                <p>
+                    Register nodes, push typed telemetry through the API, validate deployment trees and attach encrypted device logs.
+                </p>
+                <div class="pillar-meta">
+                    <span class="meta-item">✓ Sensor registration</span>
+                    <span class="meta-item">✓ Typed ingestion</span>
+                    <span class="meta-item">✓ Recursive validation</span>
+                </div>
+                <div class="pillar-cta">
+                    Enter Module →
+                </div>
+            </div>
+
+            <!-- Pillar 2 — Active -->
+            <div class="pillar-card active" @onclick="NavigateToCommandStream">
+                <div class="pillar-badge-live">PART 2 · LIVE</div>
+                <div class="pillar-icon">⚡</div>
+                <h3>Real-Time Command Stream & History</h3>
+                <p>
+                    Watch telemetry arrive, issue manual overrides, undo commands with a stack, and view pattern-based suggestions.
+                </p>
+                <div class="pillar-meta">
+                    <span class="meta-item">✓ Queue + stack</span>
+                    <span class="meta-item">✓ Priority alerts</span>
+                    <span class="meta-item">✓ Predictive engine</span>
+                </div>
+                <div class="pillar-cta">
+                    Enter Module →
+                </div>
+            </div>
+
+            <!-- Pillar 3 — Disabled -->
+            <div class="pillar-card disabled">
+                <div class="pillar-badge-locked">FINAL PoE · LOCKED</div>
+                <div class="pillar-icon">🌐</div>
+                <h3>Network Topology & Mesh Routing</h3>
+                <p>
+                    Visualise the node mesh and compute optimal routing paths between gateways using graphs and minimum spanning trees.
+                </p>
+                <div class="pillar-meta">
+                    <span class="meta-item disabled">— Graph traversal</span>
+                    <span class="meta-item disabled">— MST routing</span>
+                    <span class="meta-item disabled">— Path tracking</span>
+                </div>
+                <div class="pillar-cta disabled">
+                    Not yet available
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ACTIVE ALERTS -->
+    @if (RecentAlerts.Any())
+    {
+        <div class="alerts-section">
+            <div class="alerts-header">
+                <h3>🔔 Recent Anomalies Detected</h3>
+                <button class="btn-small-link" @onclick="NavigateToSignalRadar">
+                    View Signal Radar →
+                </button>
+            </div>
+
+            <div class="alerts-list">
+                @foreach (var alert in RecentAlerts)
+                {
+                    <div class="alert-item @(alert.Severity == AnomalySeverity.Critical ? "alert-critical" : "alert-warning")">
+                        <span class="alert-device">@alert.DeviceId</span>
+                        <span class="alert-location">@alert.Location</span>
+                        <span class="alert-value">Value: @alert.Value</span>
+                        <span class="alert-severity">@GetSeverityLabel(alert.Severity)</span>
+                    </div>
+                }
+            </div>
+        </div>
+    }
+    else
+    {
+        <div class="alerts-section alerts-empty">
+            <h3>🔔 Recent Anomalies Detected</h3>
+            <p class="empty-hint">No anomalies detected. All systems nominal.</p>
+        </div>
+    }
+
+    <!-- QUICK ACTIONS -->
+    <div class="quick-actions">
+        <button class="btn btn-primary" @onclick="NavigateToIngestion">
+            ＋ Register New Sensor
+        </button>
+
+        <button class="btn btn-primary" @onclick="NavigateToCommandStream">
+            ⚡ Open Command Stream
+        </button>
+
+        <button class="btn btn-secondary" @onclick="NavigateToDashboard">
+            📊 View Full Dashboard
+        </button>
+    </div>
+</div>
+
+@code {
+    private SensorStats Stats { get; set; } = new();
+    private List<AlertInfo> RecentAlerts { get; set; } = new();
+
+    protected override async Task OnInitializedAsync()
+    {
+        await LoadDashboardStats();
+        await LoadRecentAlerts();
+    }
+
+    private async Task LoadDashboardStats()
+    {
+        try
+        {
+            Stats = await Http.GetFromJsonAsync<SensorStats>("api/v1/sensors/stats") ?? new SensorStats();
+        }
+        catch (Exception ex) { Console.WriteLine($"Error loading stats: {ex.Message}"); }
+    }
+
+    private async Task LoadRecentAlerts()
+    {
+        try
+        {
+            var packets = await Http.GetFromJsonAsync<List<AlertRecord>>("api/v1/telemetry/alerts");
+            if (packets != null)
+            {
+                RecentAlerts = packets
+                    .OrderByDescending(p => p.Timestamp)
+                    .Take(5)
+                    .Select(p => new AlertInfo
+                    {
+                        DeviceId = p.DeviceId,
+                        Location = p.Location,
+                        Value = p.IsBoolean ? (object)p.BoolValue : p.NumericValue,
+                        Severity = p.Severity,
+                        Timestamp = p.Timestamp
+                    })
+                    .ToList();
+            }
+        }
+        catch (Exception ex) { Console.WriteLine($"Error loading alerts: {ex.Message}"); }
+    }
+
+    private string GetSeverityLabel(AnomalySeverity severity) => severity switch
+    {
+        AnomalySeverity.Critical => "CRITICAL",
+        AnomalySeverity.Medium => "MEDIUM",
+        AnomalySeverity.Low => "WARNING",
+        _ => "NORMAL"
+    };
+
+    private void NavigateToIngestion() => Navigation.NavigateTo("/ingestion");
+    private void NavigateToDashboard() => Navigation.NavigateTo("/dashboard");
+    private void NavigateToCommandStream() => Navigation.NavigateTo("/command-stream");
+    private void NavigateToSignalRadar() => Navigation.NavigateTo("/signal-radar");
+
+    public class AlertInfo
+    {
+        public string DeviceId { get; set; } = string.Empty;
+        public string Location { get; set; } = string.Empty;
+        public object? Value { get; set; }
+        public AnomalySeverity Severity { get; set; }
+        public DateTime Timestamp { get; set; }
+    }
+}

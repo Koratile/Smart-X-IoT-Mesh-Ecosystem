@@ -1,0 +1,205 @@
+/* CSS for BulkImport component */
+.bi-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 24px;
+}
+
+.bi-card {
+    background: var(--bg-card);
+    border: 1.5px solid var(--border);
+    border-radius: 16px;
+    padding: 28px;
+}
+
+    .bi-card h3 {
+        margin: 0 0 16px;
+        font-size: 1.05rem;
+        color: var(--text-primary);
+    }
+
+.format-hint {
+    background: var(--bg-subtle);
+    border-radius: 10px;
+    padding: 14px;
+    margin-bottom: 20px;
+}
+
+.fh-title {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.fh-code {
+    background: #0f172a;
+    color: #e2e8f0;
+    padding: 12px 14px;
+    border-radius: 8px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem;
+    line-height: 1.6;
+    overflow-x: auto;
+    margin: 0;
+}
+
+.upload-zone {
+    border: 2px dashed var(--border-strong);
+    border-radius: 12px;
+    padding: 24px;
+    text-align: center;
+    background: var(--bg-subtle);
+    transition: all 0.15s ease;
+    cursor: pointer;
+    margin-bottom: 16px;
+}
+
+    .upload-zone:hover {
+        border-color: var(--primary);
+        background: var(--primary-soft);
+    }
+
+.pending-file {
+    margin-top: 12px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.78rem;
+    color: var(--primary);
+    font-weight: 600;
+}
+
+.import-btn {
+    width: 100%;
+    padding: 13px;
+}
+
+.result-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.rs-item {
+    background: var(--bg-subtle);
+    border-radius: 10px;
+    padding: 14px;
+    text-align: center;
+}
+
+    .rs-item.rs-success {
+        background: var(--success-soft);
+    }
+
+    .rs-item.rs-warn {
+        background: var(--warning-soft);
+    }
+
+.rs-value {
+    display: block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+.rs-label {
+    display: block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.62rem;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    margin-top: 4px;
+    font-weight: 600;
+}
+
+.result-subtitle {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--text-secondary);
+    margin: 20px 0 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-family: 'JetBrains Mono', monospace;
+}
+
+.device-list {
+    max-height: 240px;
+    overflow-y: auto;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+}
+
+.device-row {
+    display: grid;
+    grid-template-columns: 100px 130px 1fr 100px;
+    gap: 12px;
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--border);
+    font-size: 0.78rem;
+}
+
+    .device-row:last-child {
+        border-bottom: none;
+    }
+
+.dr-id {
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+.dr-mac {
+    font-family: 'JetBrains Mono', monospace;
+    color: var(--text-muted);
+    font-size: 0.72rem;
+}
+
+.dr-loc {
+    color: var(--text-secondary);
+}
+
+.dr-cat {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.65rem;
+    font-weight: 700;
+    color: var(--primary);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+}
+
+.error-list {
+    max-height: 180px;
+    overflow-y: auto;
+}
+
+.error-row {
+    padding: 8px 12px;
+    background: var(--danger-soft);
+    border-left: 3px solid var(--danger);
+    border-radius: 6px;
+    font-size: 0.78rem;
+    color: #991b1b;
+    margin-bottom: 6px;
+}
+
+.view-btn {
+    width: 100%;
+    margin-top: 20px;
+}
+
+.empty-hint {
+    color: var(--text-muted);
+    font-style: italic;
+    font-size: 0.85rem;
+}
+
+@media (max-width: 900px) {
+    .bi-grid {
+        grid-template-columns: 1fr;
+    }
+}

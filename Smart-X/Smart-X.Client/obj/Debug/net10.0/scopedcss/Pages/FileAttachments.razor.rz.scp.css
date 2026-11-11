@@ -1,0 +1,114 @@
+/* CSS for FileAttachments component */
+.attach-layout[b-lubd51etia] {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    gap: 20px;
+}
+
+.attach-card[b-lubd51etia] {
+    background: var(--bg-card);
+    border: 1.5px solid var(--border);
+    border-radius: 16px;
+    padding: 24px;
+}
+
+    .attach-card h3[b-lubd51etia] {
+        margin: 0 0 16px;
+        font-size: 1.05rem;
+        color: var(--text-primary);
+    }
+
+.drop-zone[b-lubd51etia] {
+    border: 2px dashed var(--border-strong);
+    border-radius: 14px;
+    padding: 40px 20px;
+    text-align: center;
+    background: var(--bg-subtle);
+    transition: all 0.2s ease;
+    cursor: pointer;
+    position: relative;
+    margin: 20px 0;
+}
+
+    .drop-zone:hover[b-lubd51etia],
+    .drop-zone.dragging[b-lubd51etia] {
+        border-color: var(--primary);
+        background: var(--primary-soft);
+    }
+
+.drop-icon[b-lubd51etia] {
+    font-size: 2rem;
+    color: var(--text-muted);
+    margin-bottom: 12px;
+}
+
+.drop-title[b-lubd51etia] {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 6px;
+}
+
+.drop-sub[b-lubd51etia] {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--text-muted);
+}
+
+.hidden-input[b-lubd51etia] {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    cursor: pointer;
+}
+
+.pending-file[b-lubd51etia] {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 16px;
+    background: var(--primary-soft);
+    border: 1px solid var(--primary);
+    border-radius: 10px;
+    margin-bottom: 12px;
+}
+
+.file-name[b-lubd51etia] {
+    font-weight: 600;
+    color: var(--text-primary);
+    font-size: 0.85rem;
+}
+
+.file-size[b-lubd51etia] {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--text-muted);
+}
+
+.attach-btn[b-lubd51etia] {
+    width: 100%;
+    padding: 13px;
+}
+
+.uploaded-file[b-lubd51etia] {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 16px;
+    background: var(--bg-subtle);
+    border-radius: 10px;
+    margin-bottom: 8px;
+    border-left: 3px solid var(--success);
+}
+
+.empty-hint[b-lubd51etia] {
+    color: var(--text-muted);
+    font-style: italic;
+    font-size: 0.85rem;
+}
+
+@media (max-width: 900px) {
+    .attach-layout[b-lubd51etia] {
+        grid-template-columns: 1fr;
+    }
+}

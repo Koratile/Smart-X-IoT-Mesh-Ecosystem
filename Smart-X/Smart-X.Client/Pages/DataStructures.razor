@@ -1,0 +1,155 @@
+﻿@page "/data-structures"
+@implements IDisposable
+@using System.Net.Http.Json
+@inject HttpClient Http
+
+<PageTitle>Smart-X | Data Structures</PageTitle>
+
+<div class="page-container">
+    <div class="page-header">
+        <div>
+            <span class="hero-eyebrow">RUBRIC MAPPING · PART 2</span>
+            <h2>Named Data Structures</h2>
+            <p class="page-subtitle">
+                Every structure the Part 2 brief requires, live from the running API.
+            </p>
+        </div>
+    </div>
+
+    <div class="ds-grid">
+        @foreach (var group in Groups)
+        {
+            <div class="ds-group">
+                <h3 class="ds-group-title">@group.Title</h3>
+                <p class="ds-group-subtitle">@group.Subtitle</p>
+
+                @foreach (var item in group.Items)
+                {
+                    <div class="ds-card">
+                        <div class="ds-card-header">
+                            <span class="ds-name">@item.Name</span>
+                            <span class="ds-count">@item.Value</span>
+                        </div>
+                        <div class="ds-purpose">@item.Purpose</div>
+                    </div>
+                }
+            </div>
+        }
+    </div>
+</div>
+
+@code {
+    private List<Group> Groups { get; set; } = new();
+    private Timer? _timer;
+
+    protected override async Task OnInitializedAsync()
+    {
+        await LoadStructures();
+
+        _timer = new Timer(async _ => await InvokeAsync(async () =>
+        {
+            await LoadStructures();
+            StateHasChanged();
+        }), null, TimeSpan.FromSeconds(3), TimeSpan.FromSeconds(3));
+    }
+
+    private async Task LoadStructures()
+    {
+        try
+        {
+            var snapshot = await Http.GetFromJsonAsync<SnapshotResponse>("api/v1/data-structures");
+            if (snapshot == null) return;
+
+            Groups = new List<Group>
+            {
+                new Group
+                {
+                    Title = "Stacks, Queues, Priority Queues",
+                    Subtitle = "15 marks · FIFO, priority bypass, undo history",
+                    Items = new List<Item>
+                    {
+                        new Item { Name = "TelemetryQueue", Value = snapshot.TelemetryQueue,
+                                   Purpose = "FIFO queue for incoming telemetry packets" },
+                        new Item { Name = "CriticalAlertQueue", Value = snapshot.CriticalAlertQueue,
+                                   Purpose = "Priority queue — critical alerts bypass the standard stream" },
+                        new Item { Name = "CommandUndoStack", Value = snapshot.CommandUndoStack,
+                                   Purpose = "LIFO stack for the manual override Undo feature" }
+                    }
+                },
+                new Group
+                {
+                    Title = "Dictionaries",
+                    Subtitle = "15 marks · O(1) lookups and sorted timelines",
+                    Items = new List<Item>
+                    {
+                        new Item { Name = "DeviceRegistry", Value = snapshot.DeviceRegistry,
+                                   Purpose = "MAC-keyed dictionary for instant device lookup" },
+                        new Item { Name = "SensorTimeline", Value = snapshot.SensorTimeline,
+                                   Purpose = "Timestamp-sorted dictionary for chronological logs" }
+                    }
+                },
+                new Group
+                {
+                    Title = "Sets",
+                    Subtitle = "10 marks · Unique tracking prevents duplicate alerts",
+                    Items = new List<Item>
+                    {
+                        new Item { Name = "DisconnectedNodes", Value = snapshot.DisconnectedNodes,
+                                   Purpose = "Unique set of currently disconnected devices" },
+                        new Item { Name = "ActiveAlertDevices", Value = snapshot.ActiveAlertDevices,
+                                   Purpose = "Unique set of devices with active alerts" }
+                    }
+                },
+                new Group
+                {
+                    Title = "Supporting Structures",
+                    Subtitle = "Command log, unique types, ring buffers",
+                    Items = new List<Item>
+                    {
+                        new Item { Name = "CommandLog", Value = snapshot.CommandLog,
+                                   Purpose = "Ordered list of every command issued this session" },
+                        new Item { Name = "UniqueCommandTypes", Value = snapshot.UniqueCommandTypes,
+                                   Purpose = "Distinct command types issued — feeds the predictor" },
+                        new Item { Name = "RecentTelemetry", Value = snapshot.RecentTelemetry,
+                                   Purpose = "Per-device ring buffer (bounded to 100 entries)" }
+                    }
+                }
+            };
+        }
+        catch { }
+    }
+
+    public void Dispose()
+    {
+        _timer?.Dispose();
+        _timer = null;
+    }
+
+    public class SnapshotResponse
+    {
+        public int TelemetryQueue { get; set; }
+        public int CriticalAlertQueue { get; set; }
+        public int CommandUndoStack { get; set; }
+        public int DeviceRegistry { get; set; }
+        public int SensorTimeline { get; set; }
+        public int DisconnectedNodes { get; set; }
+        public int ActiveAlertDevices { get; set; }
+        public int CommandLog { get; set; }
+        public int UniqueCommandTypes { get; set; }
+        public int RecentTelemetry { get; set; }
+    }
+
+    public class Group
+    {
+        public string Title { get; set; } = string.Empty;
+        public string Subtitle { get; set; } = string.Empty;
+        public List<Item> Items { get; set; } = new();
+    }
+
+    public class Item
+    {
+        public string Name { get; set; } = string.Empty;
+        public int Value { get; set; }
+        public string Purpose { get; set; } = string.Empty;
+    }
+}
