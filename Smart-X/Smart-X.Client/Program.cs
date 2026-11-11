@@ -14,4 +14,7 @@ builder.Services.AddScoped(sp => new HttpClient
     BaseAddress = new Uri(apiBaseUrl)
 });
 
+// Register the Service
+builder.Services.AddSingleton<SmartX.Client.Services.AppState>();
+
 await builder.Build().RunAsync();
