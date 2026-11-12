@@ -5,4 +5,5 @@
   <Project Path="Smart-X.API/Smart-X.API.csproj" />
   <Project Path="Smart-X.Client/Smart-X.Client.csproj" />
   <Project Path="Smart-X.Shared/Smart-X.Shared.csproj" />
+  <Project Path="Smart-X.Tests/Smart-X.Tests.csproj" />
 </Solution>

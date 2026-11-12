@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Smart-X.API")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+e6ff6806c9ddbbc90d18a64651509c1bd4515f83")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+6a4dea7eaa4536fe52d6dba2584bfa9197855fbf")]
 [assembly: System.Reflection.AssemblyProductAttribute("Smart-X.API")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Smart-X.API")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

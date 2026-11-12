@@ -1,0 +1,15 @@
+[
+  {
+    "Name": "New Profile",
+    "Projects": [
+      {
+        "Path": "Smart-X.API\\Smart-X.API.csproj",
+        "Action": "Start"
+      },
+      {
+        "Path": "Smart-X.Client\\Smart-X.Client.csproj",
+        "Action": "Start"
+      }
+    ]
+  }
+]
