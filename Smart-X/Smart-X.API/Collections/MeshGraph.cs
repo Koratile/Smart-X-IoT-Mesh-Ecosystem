@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
+using SmartX.Shared.DTOs;
 
 namespace SmartX.API.Collections
 {
@@ -53,9 +54,9 @@ namespace SmartX.API.Collections
         }
 
         // MST (Prim's Algorithm): Most power-efficient routing path
-        public List<(string From, string To, int Distance)> GetMinimumSpanningTree()
+        public List<MstEdge> GetMinimumSpanningTree()
         {
-            var mst = new List<(string, string, int)>();
+            var mst = new List<MstEdge>();
             var visited = new HashSet<string>();
             var priorityQueue = new PriorityQueue<(string From, string To, int Distance), int>();
 
@@ -74,7 +75,14 @@ namespace SmartX.API.Collections
                 if (visited.Contains(edge.To)) continue;
 
                 visited.Add(edge.To);
-                mst.Add(edge);
+
+                // Create the DTO object instead of adding a tuple
+                mst.Add(new MstEdge
+                {
+                    From = edge.From,
+                    To = edge.To,
+                    Distance = edge.Distance
+                });
 
                 foreach (var nextEdge in _adjacencyList[edge.To])
                 {
