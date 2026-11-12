@@ -5,7 +5,7 @@ var e=!1;const t=async()=>WebAssembly.validate(new Uint8Array([0,97,115,109,1,0,
   "mainAssemblyName": "Smart-X.Client",
   "applicationEnvironment": "Development",
   "resources": {
-    "hash": "sha256-nUUfjSpPGejzeMyph38eEIedbtQBIwBtGMPq0jWOgKc=",
+    "hash": "sha256-o5u3NAo5iAHJrfa6P53MYxEryYFGhUnvypOiB+GDdbM=",
     "jsModuleNative": [
       {
         "name": "dotnet.native.b6l13xorvf.js"
@@ -1242,8 +1242,8 @@ var e=!1;const t=async()=>WebAssembly.validate(new Uint8Array([0,97,115,109,1,0,
       },
       {
         "virtualPath": "Smart-X.Shared.wasm",
-        "name": "Smart-X.Shared.lqf92wcmbd.wasm",
-        "hash": "sha256-7bm7yXjyBzBmO31Zm9LluNt196ipPGS4HDc9Bd1avGU=",
+        "name": "Smart-X.Shared.ylinvco5w4.wasm",
+        "hash": "sha256-9qw7aMuCtfsviQ5R9agukbLvD6iQOF7qiTOc2PYPbhM=",
         "cache": "force-cache"
       },
       {
@@ -1254,22 +1254,22 @@ var e=!1;const t=async()=>WebAssembly.validate(new Uint8Array([0,97,115,109,1,0,
       },
       {
         "virtualPath": "Smart-X.Client.wasm",
-        "name": "Smart-X.Client.eaky9uocrv.wasm",
-        "hash": "sha256-Nvzp75rJv6gfVdt6E4+/EOip7NiR6US13+ucmEOc+JM=",
+        "name": "Smart-X.Client.cazgbjxrui.wasm",
+        "hash": "sha256-pP3ntNab45gdubvbUwb1mDvJQdomEF07DNUHOSoRp7w=",
         "cache": "force-cache"
       }
     ],
     "pdb": [
       {
         "virtualPath": "Smart-X.Shared.pdb",
-        "name": "Smart-X.Shared.4p8j346id8.pdb",
-        "hash": "sha256-yAV9q9IpP0MK5veRwAoUODTogRUSltysFadWmxO9MDo=",
+        "name": "Smart-X.Shared.zeveoy6hs7.pdb",
+        "hash": "sha256-denfln7r4a2e2AiOLQBLusTlhWzOvd8sL74O2NXobvM=",
         "cache": "force-cache"
       },
       {
         "virtualPath": "Smart-X.Client.pdb",
-        "name": "Smart-X.Client.lrn3qrr0gg.pdb",
-        "hash": "sha256-EfGijM4r5NIxmS/boQn3vEWIkBeMUzLKdOg0v8Ln2Ts=",
+        "name": "Smart-X.Client.t5ao5to4m5.pdb",
+        "hash": "sha256-j31d96EsNneQLEWxBavn9vwdQ9UyQneyhjqe50iO63w=",
         "cache": "force-cache"
       }
     ],
@@ -1286,8 +1286,8 @@ var e=!1;const t=async()=>WebAssembly.validate(new Uint8Array([0,97,115,109,1,0,
   },
   "debugLevel": -1,
   "appsettings": [
-    "../appsettings.Development.json",
-    "../appsettings.json"
+    "../appsettings.json",
+    "../appsettings.Development.json"
   ],
   "globalizationMode": "sharded",
   "extensions": {

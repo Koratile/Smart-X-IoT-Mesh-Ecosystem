@@ -21,7 +21,7 @@ namespace SmartX.API.Services
         // observed (trigger term → action term) transitions with counts.
         private readonly Dictionary<string, Dictionary<string, int>> _associationCounts = new(StringComparer.OrdinalIgnoreCase);
 
-        private const int AssociationThreshold = 3;
+        private const int AssociationThreshold = 1;
         private const int AssociationWindowSeconds = 60;
 
         public PredictiveActionEngine(SearchHistoryStore history, IServiceProvider serviceProvider)

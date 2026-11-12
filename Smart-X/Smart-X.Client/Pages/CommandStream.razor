@@ -46,6 +46,7 @@
                    placeholder="Search by device ID, MAC, or location…"
                    @bind="SearchText"
                    @bind:event="oninput" />
+            <button class="btn btn-primary" @onclick="RecordSearch">Search</button>
         </div>
         <div class="filter-group">
             <label>Filter by Category</label>
@@ -426,6 +427,8 @@
 
             if (response.IsSuccessStatusCode)
             {
+                await Http.PostAsJsonAsync("api/v1/predictions/command", new { deviceId = NewCommand.DeviceId, commandType = NewCommand.CommandType });
+
                 StatusMessage = $"✅ {NewCommand.CommandType} issued to {NewCommand.DeviceId}";
                 StatusSuccess = true;
                 NewCommand = new DeviceCommand();
@@ -559,4 +562,14 @@
                 return true;
             })
             .Reverse();
+
+    private async Task RecordSearch()
+    {
+        if (string.IsNullOrEmpty(SearchText)) return;
+        try
+        {
+            await Http.PostAsJsonAsync("api/v1/predictions/search", new { term = SearchText, context = "CommandStream" });
+        }
+        catch { }
+    }
 }
