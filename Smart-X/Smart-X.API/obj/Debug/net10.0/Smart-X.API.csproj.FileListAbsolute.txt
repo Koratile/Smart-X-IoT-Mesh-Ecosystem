@@ -68,7 +68,6 @@ C:\Users\emeris\Documents\GitHub\prog7312-2026-poe-summative-exam-machogakhumo\S
 C:\Users\emeris\Documents\GitHub\prog7312-2026-poe-summative-exam-machogakhumo\Smart-X\Smart-X.API\obj\Debug\net10.0\staticwebassets.development.json
 C:\Users\emeris\Documents\GitHub\prog7312-2026-poe-summative-exam-machogakhumo\Smart-X\Smart-X.API\obj\Debug\net10.0\staticwebassets.build.endpoints.json
 C:\Users\emeris\Documents\GitHub\prog7312-2026-poe-summative-exam-machogakhumo\Smart-X\Smart-X.API\obj\Debug\net10.0\swae.build.ex.cache
-C:\Users\emeris\Documents\GitHub\prog7312-2026-poe-summative-exam-machogakhumo\Smart-X\Smart-X.API\obj\Debug\net10.0\staticwebassets.upToDateCheck.txt
 C:\Users\emeris\Documents\GitHub\prog7312-2026-poe-summative-exam-machogakhumo\Smart-X\Smart-X.API\obj\Debug\net10.0\Smart-X..DF283A32.Up2Date
 C:\Users\emeris\Documents\GitHub\prog7312-2026-poe-summative-exam-machogakhumo\Smart-X\Smart-X.API\obj\Debug\net10.0\Smart-X.API.dll
 C:\Users\emeris\Documents\GitHub\prog7312-2026-poe-summative-exam-machogakhumo\Smart-X\Smart-X.API\obj\Debug\net10.0\refint\Smart-X.API.dll

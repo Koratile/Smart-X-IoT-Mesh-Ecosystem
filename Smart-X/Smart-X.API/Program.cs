@@ -368,7 +368,7 @@ api.MapGet("/topology/graph", (SensorService svc) =>
     Results.Ok(svc.GetMeshNetwork().GetAdjacencyList()));
 
 api.MapGet("/topology/mst", (SensorService svc) =>
-    Results.Ok(svc.GetMeshNetwork().GetMinimumSpanningTree()));
+    Results.Ok(svc.GetMeshNetwork().GetMinimumSpanningTree().ToList()));
 
 api.MapGet("/topology/bfs/{mac}", (string mac, SensorService svc) =>
     Results.Ok(svc.GetMeshNetwork().BFS(mac)));

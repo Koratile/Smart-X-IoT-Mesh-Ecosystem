@@ -1,7 +1,20 @@
 {
   "Version": 1,
   "WorkspaceRootPath": "C:\\Users\\emeris\\Documents\\GitHub\\prog7312-2026-poe-summative-exam-machogakhumo\\Smart-X\\",
-  "Documents": [],
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{7B84B9D2-D703-A63F-A39F-3237F0156998}|Smart-X.API\\Smart-X.API.csproj|c:\\users\\emeris\\documents\\github\\prog7312-2026-poe-summative-exam-machogakhumo\\smart-x\\smart-x.api\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{7B84B9D2-D703-A63F-A39F-3237F0156998}|Smart-X.API\\Smart-X.API.csproj|solutionrelative:smart-x.api\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{7B84B9D2-D703-A63F-A39F-3237F0156998}|Smart-X.API\\Smart-X.API.csproj|c:\\users\\emeris\\documents\\github\\prog7312-2026-poe-summative-exam-machogakhumo\\smart-x\\smart-x.api\\collections\\meshgraph.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{7B84B9D2-D703-A63F-A39F-3237F0156998}|Smart-X.API\\Smart-X.API.csproj|solutionrelative:smart-x.api\\collections\\meshgraph.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{66585A82-EED2-5C1E-2FF1-53E7D5AF3AD5}|Smart-X.Shared\\Smart-X.Shared.csproj|c:\\users\\emeris\\documents\\github\\prog7312-2026-poe-summative-exam-machogakhumo\\smart-x\\smart-x.shared\\dtos\\mstedge.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{66585A82-EED2-5C1E-2FF1-53E7D5AF3AD5}|Smart-X.Shared\\Smart-X.Shared.csproj|solutionrelative:smart-x.shared\\dtos\\mstedge.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
   "DocumentGroupContainers": [
     {
       "Orientation": 0,
@@ -9,8 +22,21 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": -1,
+          "SelectedChildIndex": 0,
           "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "Program.cs",
+              "DocumentMoniker": "C:\\Users\\emeris\\Documents\\GitHub\\prog7312-2026-poe-summative-exam-machogakhumo\\Smart-X\\Smart-X.API\\Program.cs",
+              "RelativeDocumentMoniker": "Smart-X.API\\Program.cs",
+              "ToolTip": "C:\\Users\\emeris\\Documents\\GitHub\\prog7312-2026-poe-summative-exam-machogakhumo\\Smart-X\\Smart-X.API\\Program.cs",
+              "RelativeToolTip": "Smart-X.API\\Program.cs",
+              "ViewState": "AgIAAGUBAAAAAAAAAAAAAHcBAAAKAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-12T11:09:53.712Z",
+              "EditorCaption": ""
+            },
             {
               "$type": "Bookmark",
               "Name": "ST:0:0:{aa2115a1-9712-457b-9047-dbb71ca2cdd2}"
@@ -62,6 +88,32 @@
             {
               "$type": "Bookmark",
               "Name": "ST:0:0:{3ae79031-e1bc-11d0-8f78-00a0c9110057}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "MeshGraph.cs",
+              "DocumentMoniker": "C:\\Users\\emeris\\Documents\\GitHub\\prog7312-2026-poe-summative-exam-machogakhumo\\Smart-X\\Smart-X.API\\Collections\\MeshGraph.cs",
+              "RelativeDocumentMoniker": "Smart-X.API\\Collections\\MeshGraph.cs",
+              "ToolTip": "C:\\Users\\emeris\\Documents\\GitHub\\prog7312-2026-poe-summative-exam-machogakhumo\\Smart-X\\Smart-X.API\\Collections\\MeshGraph.cs",
+              "RelativeToolTip": "Smart-X.API\\Collections\\MeshGraph.cs",
+              "ViewState": "AgIAAEMAAAAAAAAAAAAiwGIAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-12T11:30:17.219Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "MstEdge.cs",
+              "DocumentMoniker": "C:\\Users\\emeris\\Documents\\GitHub\\prog7312-2026-poe-summative-exam-machogakhumo\\Smart-X\\Smart-X.Shared\\DTOs\\MstEdge.cs",
+              "RelativeDocumentMoniker": "Smart-X.Shared\\DTOs\\MstEdge.cs",
+              "ToolTip": "C:\\Users\\emeris\\Documents\\GitHub\\prog7312-2026-poe-summative-exam-machogakhumo\\Smart-X\\Smart-X.Shared\\DTOs\\MstEdge.cs",
+              "RelativeToolTip": "Smart-X.Shared\\DTOs\\MstEdge.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAAA2AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-12T11:29:50.402Z",
+              "EditorCaption": ""
             }
           ]
         }
