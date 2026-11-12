@@ -8,7 +8,7 @@ Built as part of **PROG7312 / AAPD7112 – Portfolio of Evidence (Part 3)**.
 
 ## Video Demonstrations
 
-- **Part 3 Demo:** [INSERT_PART_3_YOUTUBE_LINK_HERE]
+- **Part 3 Demo:** [https://youtu.be/v8xFBIkVyNc]
 
 ---
 
